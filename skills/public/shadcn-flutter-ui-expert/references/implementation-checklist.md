@@ -5,7 +5,7 @@
 1. Chosen components match behavior and data shape.
 2. Avoid-patterns from decision matrix are not introduced.
 3. Compositions are minimal and reusable.
-4. Selected patterns are consistent with linked examples from `skills/shared/shadcn-flutter-knowledge/references/component-index.json` (or deviations are documented).
+4. Selected patterns are consistent with linked examples from `shadcn-flutter-knowledge/references/component-index.json` (or deviations are documented).
 
 ## Layout and Visual Hierarchy
 

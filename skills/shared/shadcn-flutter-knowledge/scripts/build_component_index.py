@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Build a stable shadcn_flutter component index for migration workflows.
+"""Build a stable shadcn_flutter component index from bundled docs snapshot.
 
-CLI contract:
-  --repo-root <path>
-  --output <path>
+Interface:
+- --output <path>
 
 Output schema (JSON array):
-  - component_slug: string
-  - display_name: string
-  - example_entries: [{title, path, guide_markdown_path}]
-  - api_docs: [string]
+- component_slug: string
+- display_name: string
+- example_entries: [{title, path, guide_markdown_path}]
+- api_docs: [string]
 """
 
 from __future__ import annotations
@@ -24,6 +23,27 @@ COMPONENT_DOC_ALIASES: dict[str, list[str]] = {
     # docs wrapper is `app`, API class is `ShadcnApp`
     "app": ["shadcnapp"],
 }
+
+REQUIRED_MARKERS = [
+    "docs/lib/pages/docs/components",
+    ".guides/docs/classes",
+    ".guides/docs/examples",
+]
+
+
+def is_docs_root(path: Path) -> bool:
+    return all((path / marker).exists() for marker in REQUIRED_MARKERS)
+
+
+def bundled_docs_root() -> Path:
+    script_dir = Path(__file__).resolve().parent
+    docs_root = script_dir.parent / "assets" / "docs_snapshot"
+    if not is_docs_root(docs_root):
+        raise SystemExit(
+            "Bundled docs snapshot is missing or incomplete at "
+            "skills/shared/shadcn-flutter-knowledge/assets/docs_snapshot"
+        )
+    return docs_root
 
 
 def slugify(value: str) -> str:
@@ -68,8 +88,8 @@ def extract_field(block: str, field: str) -> str | None:
     return match.group(1) if match else None
 
 
-def guide_path_for_example(repo_root: Path, example_path: str) -> str | None:
-    examples_root = repo_root / ".guides/docs/examples"
+def guide_path_for_example(docs_root: Path, example_path: str) -> str | None:
+    examples_root = docs_root / ".guides/docs/examples"
 
     nested = re.search(r"components/([^/]+)/([^/]+)\.dart$", example_path)
     if nested:
@@ -77,14 +97,14 @@ def guide_path_for_example(repo_root: Path, example_path: str) -> str | None:
         file_base = nested.group(2)
         candidate = examples_root / f"example-{component_dir}-{file_base}.md"
         if candidate.exists():
-            return candidate.relative_to(repo_root).as_posix()
+            return candidate.relative_to(docs_root).as_posix()
 
     flat = re.search(r"components/([^/]+)\.dart$", example_path)
     if flat:
         file_base = flat.group(1)
         candidate = examples_root / f"example-{file_base}.md"
         if candidate.exists():
-            return candidate.relative_to(repo_root).as_posix()
+            return candidate.relative_to(docs_root).as_posix()
 
     return None
 
@@ -110,25 +130,24 @@ def candidate_class_doc_slugs(component_slug: str, display_name: str) -> Iterabl
     return sorted(base)
 
 
-def api_docs_for_component(repo_root: Path, component_slug: str, display_name: str) -> list[str]:
-    classes_root = repo_root / ".guides/docs/classes"
+def api_docs_for_component(docs_root: Path, component_slug: str, display_name: str) -> list[str]:
+    classes_root = docs_root / ".guides/docs/classes"
     results: list[str] = []
 
     for slug in candidate_class_doc_slugs(component_slug, display_name):
         candidate = classes_root / f"class-{slug}.md"
         if candidate.exists():
-            results.append(candidate.relative_to(repo_root).as_posix())
+            results.append(candidate.relative_to(docs_root).as_posix())
 
     for alias in COMPONENT_DOC_ALIASES.get(component_slug, []):
         candidate = classes_root / f"class-{alias}.md"
         if candidate.exists():
-            results.append(candidate.relative_to(repo_root).as_posix())
+            results.append(candidate.relative_to(docs_root).as_posix())
 
-    # keep stable ordering + uniqueness
     return sorted(set(results))
 
 
-def parse_component_wrapper(repo_root: Path, wrapper_path: Path) -> dict | None:
+def parse_component_wrapper(docs_root: Path, wrapper_path: Path) -> dict | None:
     text = wrapper_path.read_text(encoding="utf-8")
 
     if "ComponentPage(" not in text:
@@ -157,26 +176,25 @@ def parse_component_wrapper(repo_root: Path, wrapper_path: Path) -> dict | None:
             {
                 "title": title,
                 "path": path,
-                "guide_markdown_path": guide_path_for_example(repo_root, path),
+                "guide_markdown_path": guide_path_for_example(docs_root, path),
             }
         )
 
-    component = {
+    return {
         "component_slug": component_slug,
         "display_name": display_name,
         "example_entries": example_entries,
-        "api_docs": api_docs_for_component(repo_root, component_slug, display_name),
+        "api_docs": api_docs_for_component(docs_root, component_slug, display_name),
     }
-    return component
 
 
-def build_index(repo_root: Path) -> list[dict]:
-    wrappers_glob = repo_root / "docs/lib/pages/docs/components"
+def build_index(docs_root: Path) -> list[dict]:
+    wrappers_glob = docs_root / "docs/lib/pages/docs/components"
     wrappers = sorted(wrappers_glob.glob("*_example.dart"))
 
     components: list[dict] = []
     for wrapper in wrappers:
-        parsed = parse_component_wrapper(repo_root, wrapper)
+        parsed = parse_component_wrapper(docs_root, wrapper)
         if parsed is None:
             continue
         components.append(parsed)
@@ -186,24 +204,21 @@ def build_index(repo_root: Path) -> list[dict]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build component index JSON")
-    parser.add_argument("--repo-root", required=True, help="Path to shadcn_flutter repo root")
+    parser = argparse.ArgumentParser(description="Build component index JSON from bundled docs snapshot")
     parser.add_argument("--output", required=True, help="Where to write component-index.json")
     args = parser.parse_args()
 
-    repo_root = Path(args.repo_root).resolve()
+    docs_root = bundled_docs_root()
     output_path = Path(args.output).resolve()
 
-    if not repo_root.exists() or not repo_root.is_dir():
-        raise SystemExit(f"repo root does not exist or is not a directory: {repo_root}")
-
-    index = build_index(repo_root)
+    index = build_index(docs_root)
     if not index:
         raise SystemExit("no components were indexed")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
 
+    print(f"Resolved docs root (bundled_snapshot): {docs_root}")
     print(f"Indexed {len(index)} components")
     print(f"Wrote: {output_path}")
     return 0

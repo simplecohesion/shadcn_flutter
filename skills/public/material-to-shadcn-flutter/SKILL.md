@@ -9,12 +9,17 @@ description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_
 
 Execute agentic, code-editing migration workflows that replace Material/Cupertino UI usage with shadcn_flutter components and theming.
 
-Use local repository documentation as source of truth, in this priority order:
-1. `docs/lib` example Dart sources
-2. `.guides` API/example markdown
-3. `docs/public/llms-full.txt` for broad lookup/backfill
+Use shadcn documentation with this source priority:
+1. `<BUNDLED_DOCS_ROOT>/docs/lib` example Dart sources
+2. `<BUNDLED_DOCS_ROOT>/.guides` API/example markdown
+3. `<BUNDLED_DOCS_ROOT>/docs/public/llms-full.txt` for broad lookup/backfill
 
 For shadcn-native implementation requests that are not migration tasks, use `shadcn-flutter-ui-expert`.
+
+## Portability Setup
+
+Default behavior is self-contained: shared bundled snapshot is used automatically.
+`<BUNDLED_DOCS_ROOT> = shadcn-flutter-knowledge/assets/docs_snapshot`
 
 ## Defaults
 
@@ -71,8 +76,8 @@ Declare migration complete only when all are true:
 Use these bundled resources directly:
 - `references/migration-workflow.md` for phase-by-phase execution
 - `references/material-to-shadcn-map.md` for widget replacement decisions
-- `references/source-priority.md` for source precedence and shared canonical resource pointers
-- `skills/shared/shadcn-flutter-knowledge/references/component-index.json` for fast component/example lookup
-- `skills/shared/shadcn-flutter-knowledge/scripts/build_component_index.py` to regenerate shared component index
+- `references/source-priority.md` for migration-specific source usage rules
+- Shared knowledge canonical index for fast lookup (`shadcn-flutter-knowledge/references/component-index.json`)
+- Shared knowledge canonical index generator (`shadcn-flutter-knowledge/scripts/build_component_index.py`)
 - `scripts/audit_material_usage.py` for strict migration audits
 - `agents/openai.yaml` default prompt for OpenAI runtime baseline behavior

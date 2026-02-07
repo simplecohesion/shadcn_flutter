@@ -1,6 +1,6 @@
 ---
 name: shadcn-flutter-knowledge
-description: Provide canonical shared shadcn_flutter knowledge resources, including component index generation and source-priority rules. Use when other shadcn_flutter skills need a single source of truth for component lookup and documentation precedence.
+description: Provide canonical shared shadcn_flutter knowledge resources, including a bundled docs snapshot, component index generation, and source-priority rules for portable usage across repositories.
 ---
 
 # shadcn_flutter Shared Knowledge
@@ -9,24 +9,45 @@ description: Provide canonical shared shadcn_flutter knowledge resources, includ
 
 Maintain canonical resources shared across shadcn_flutter skills.
 
-This skill is for shared infrastructure and reference consistency, not end-user migration/refactor workflows.
+This skill is self-contained: it includes a bundled docs snapshot so public skills can run outside the shadcn_flutter repository.
 
 ## Canonical Resources
 
+- `assets/docs_snapshot` contains bundled shadcn docs source (`.guides`, `docs/lib`, `docs/public/llms-full.txt`).
 - `references/component-index.json` is the canonical component/example index.
 - `references/source-priority.md` is the canonical source precedence policy.
+- `references/docs-root-resolution.md` documents bundled docs root location and required shape.
 - `scripts/build_component_index.py` is the canonical index generator.
+- `scripts/resolve_shadcn_docs_root.py` resolves bundled docs root path.
+- `scripts/sync_docs_snapshot.py` refreshes bundled snapshot from a source docs root.
+
+## Portability Model
+
+Use bundled docs root:
+- `shadcn-flutter-knowledge/assets/docs_snapshot`
+
+The bundled docs root must contain:
+- `docs/lib/pages/docs/components`
+- `.guides/docs/classes`
+- `.guides/docs/examples`
 
 ## Regeneration Workflow
 
-1. Run:
+1. Resolve bundled docs root:
 ```bash
-python3 skills/shared/shadcn-flutter-knowledge/scripts/build_component_index.py \
-  --repo-root <repo-root> \
-  --output skills/shared/shadcn-flutter-knowledge/references/component-index.json
+python3 scripts/resolve_shadcn_docs_root.py
 ```
-2. Validate index is non-empty and schema-stable.
-3. Ensure consuming skills point to this shared location.
+Optional snapshot refresh:
+```bash
+python3 scripts/sync_docs_snapshot.py --source-docs-root <source-docs-root>
+```
+2. Regenerate index:
+```bash
+python3 scripts/build_component_index.py \
+  --output references/component-index.json
+```
+3. Validate index is non-empty and schema-stable.
+4. Ensure consuming skills reference this shared canonical index.
 
 ## Interface Contract
 

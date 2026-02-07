@@ -1,11 +1,14 @@
 # Source Priority (Canonical)
 
+Use bundled docs root:
+- `<BUNDLED_DOCS_ROOT> = shadcn-flutter-knowledge/assets/docs_snapshot`
+
 ## Priority Order
 
 Use sources in this exact order when making shadcn_flutter implementation decisions:
-1. `docs/lib` Dart example sources
-2. `.guides` structured markdown docs
-3. `docs/public/llms-full.txt`
+1. `<BUNDLED_DOCS_ROOT>/docs/lib` Dart example sources
+2. `<BUNDLED_DOCS_ROOT>/.guides` structured markdown docs
+3. `<BUNDLED_DOCS_ROOT>/docs/public/llms-full.txt`
 
 ## Why This Order
 
@@ -23,13 +26,13 @@ If two sources disagree:
 
 ## Practical Lookup Pattern
 
-1. Start with `skills/shared/shadcn-flutter-knowledge/references/component-index.json`.
-2. Open linked example Dart paths.
-3. Open corresponding `.guides` class/example docs.
+1. Start with shared `references/component-index.json`.
+2. Open linked example Dart paths relative to `<BUNDLED_DOCS_ROOT>`.
+3. Open corresponding `.guides` class/example docs relative to `<BUNDLED_DOCS_ROOT>`.
 4. Consult `docs/public/llms-full.txt` for related APIs.
 
 ## `llms-full.txt` Usage Guidance
 
 Use `docs/public/llms-full.txt` as targeted fallback context.
-Search for concrete symbols/components first, then read only relevant sections.
+Search concrete symbols/components first, then read only relevant sections.
 Avoid loading the full file unless absolutely necessary.

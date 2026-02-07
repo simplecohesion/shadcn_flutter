@@ -24,12 +24,17 @@ Use this skill when the app is already shadcn-native and the request is about:
 
 Do not use this skill for migrating from Material/Cupertino. For migration intent, use `material-to-shadcn-flutter`.
 
+## Portability Setup
+
+Default behavior is self-contained: shared bundled snapshot is used automatically.
+`<BUNDLED_DOCS_ROOT> = shadcn-flutter-knowledge/assets/docs_snapshot`
+
 ## Canonical Shared Resources
 
 Use shared canonical resources:
-- `skills/shared/shadcn-flutter-knowledge/references/component-index.json`
-- `skills/shared/shadcn-flutter-knowledge/references/source-priority.md`
-- `skills/shared/shadcn-flutter-knowledge/scripts/build_component_index.py`
+- `shadcn-flutter-knowledge/references/component-index.json`
+- `shadcn-flutter-knowledge/references/source-priority.md`
+- `shadcn-flutter-knowledge/scripts/build_component_index.py`
 
 ## Workflow
 

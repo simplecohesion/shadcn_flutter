@@ -1,4 +1,4 @@
 interface:
   display_name: "Material to shadcn_flutter"
   short_description: "Strict Flutter UI migration to shadcn_flutter"
-  default_prompt: "Migrate Flutter app UI from Material/Cupertino to shadcn_flutter with strict replacement. Follow phases: audit, app shell/theme conversion, high-impact screen conversion, verification loop. Use docs/lib first, then .guides, then llms-full.txt. Require clean import audit, analyze, and relevant tests before completion."
+  default_prompt: "Migrate Flutter app UI from Material/Cupertino to shadcn_flutter with strict replacement. Use bundled docs root at shadcn-flutter-knowledge/assets/docs_snapshot, then use docs/lib, .guides, and llms-full.txt in that order. Follow phases: audit, app shell/theme conversion, high-impact screen conversion, verification loop. Require clean import audit, analyze, and relevant tests before completion."

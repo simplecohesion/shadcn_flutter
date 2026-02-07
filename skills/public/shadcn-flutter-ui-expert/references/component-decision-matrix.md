@@ -52,5 +52,5 @@ Note: component index may use the slug/display term `input` in some entries, but
 
 1. Choose the smallest composable set that satisfies behavior.
 2. Prefer components already used in the target codebase unless they conflict with requested UX.
-3. Use shared examples from `skills/shared/shadcn-flutter-knowledge/references/component-index.json` before inventing custom patterns.
+3. Use shared examples from `shadcn-flutter-knowledge/references/component-index.json` before inventing custom patterns.
 4. If no direct fit exists, compose from primitives and document rationale.

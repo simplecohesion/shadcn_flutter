@@ -21,10 +21,10 @@ Migration rule for same-name widgets:
 | Mixed app wrapper with isolated shadcn subtree | promote to shadcn-native top-level app shell |
 
 Theme references:
-- `.guides/docs/classes/class-shadcnapp.md`
-- `.guides/docs/classes/class-themedata.md`
-- `.guides/docs/classes/class-colorscheme.md`
-- `.guides/docs/extensions/extension-colorschemerecolorextension.md`
+- `<BUNDLED_DOCS_ROOT>/.guides/docs/classes/class-shadcnapp.md`
+- `<BUNDLED_DOCS_ROOT>/.guides/docs/classes/class-themedata.md`
+- `<BUNDLED_DOCS_ROOT>/.guides/docs/classes/class-colorscheme.md`
+- `<BUNDLED_DOCS_ROOT>/.guides/docs/extensions/extension-colorschemerecolorextension.md`
 
 ## Layout and Structure
 
@@ -60,7 +60,7 @@ Theme references:
 | `NavigationDrawer` | shadcn `NavigationSidebar` / `Drawer` patterns |
 | `TabBar` + `TabBarView` | shadcn `Tabs`, `TabList`, `TabPane` |
 | `PopupMenuButton` | shadcn `DropdownMenu` or `ContextMenu` |
-| `MaterialPageRoute` | preserve current routing architecture; for declarative routing prefer `go_router` pattern (see `docs/lib/pages/docs/components/go_router_app_example.dart`) |
+| `MaterialPageRoute` | preserve current routing architecture; for declarative routing prefer `go_router` pattern (see `<BUNDLED_DOCS_ROOT>/docs/lib/pages/docs/components/go_router_app_example.dart`) |
 
 ## Feedback and Overlays
 
@@ -88,9 +88,9 @@ Theme references:
 | `Icons.<name>` | Use shipped icon sets based on UI style and availability: `BootstrapIcons`, `LucideIcons`, `RadixIcons` |
 
 Icon references:
-- `docs/lib/bootstrap_icons.dart`
-- `docs/lib/lucide_icons.dart`
-- `docs/lib/radix_icons.dart`
+- `<BUNDLED_DOCS_ROOT>/docs/lib/bootstrap_icons.dart`
+- `<BUNDLED_DOCS_ROOT>/docs/lib/lucide_icons.dart`
+- `<BUNDLED_DOCS_ROOT>/docs/lib/radix_icons.dart`
 
 ## Cupertino-specific
 
