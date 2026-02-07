@@ -18,10 +18,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 MATERIAL_IMPORT_RE = re.compile(r"^\s*import\s+['\"]package:flutter/material\.dart['\"]\s*;")
 CUPERTINO_IMPORT_RE = re.compile(r"^\s*import\s+['\"]package:flutter/cupertino\.dart['\"]\s*;")
+SHADCN_IMPORT_ALIAS_RE = re.compile(
+    r"^\s*import\s+['\"]package:shadcn_flutter/shadcn_flutter\.dart['\"]\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\s*;"
+)
 
 MATERIAL_SYMBOLS = [
     "MaterialApp",
@@ -32,9 +36,14 @@ MATERIAL_SYMBOLS = [
     "FloatingActionButton",
     "TextButton",
     "ElevatedButton",
+    "FilledButton",
     "OutlinedButton",
+    "SegmentedButton",
     "IconButton",
     "Drawer",
+    "NavigationDrawer",
+    "BottomAppBar",
+    "BottomSheet",
     "BottomNavigationBar",
     "NavigationRail",
     "TabBar",
@@ -48,13 +57,19 @@ MATERIAL_SYMBOLS = [
     "DropdownButton",
     "DropdownMenuItem",
     "Checkbox",
+    "Badge",
     "Radio",
     "Switch",
     "Slider",
+    "SearchBar",
+    "SearchAnchor",
     "CircularProgressIndicator",
     "LinearProgressIndicator",
     "Card",
     "Chip",
+    "ChoiceChip",
+    "FilterChip",
+    "ActionChip",
     "InputChip",
     "TextField",
     "TextFormField",
@@ -65,6 +80,8 @@ MATERIAL_SYMBOLS = [
     "PaginatedDataTable",
     "Stepper",
     "Tooltip",
+    "Divider",
+    "MaterialBanner",
     "ThemeData",
     "ColorScheme",
     "InkWell",
@@ -94,8 +111,133 @@ CUPERTINO_SYMBOLS = [
 ]
 
 
-def has_symbol(line: str, symbol: str) -> bool:
-    return re.search(rf"\b{re.escape(symbol)}\b", line) is not None
+def has_symbol(line: str, symbol: str, shadcn_aliases: set[str] | None = None) -> bool:
+    if shadcn_aliases is None:
+        shadcn_aliases = set()
+    pattern = re.compile(rf"\b{re.escape(symbol)}\b")
+    for match in pattern.finditer(line):
+        # Skip symbols explicitly qualified with a shadcn import alias, e.g. shadcnui.TextField
+        prefix = line[: match.start()].rstrip()
+        if prefix.endswith("."):
+            qualifier = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\.\s*$", prefix)
+            if qualifier and qualifier.group(1) in shadcn_aliases:
+                continue
+        return True
+    return False
+
+
+@dataclass
+class ScanState:
+    in_block_comment: bool = False
+    in_multiline_string: str | None = None
+
+
+def sanitize_line_for_symbol_scan(line: str, state: ScanState) -> str:
+    """Strip comments and string literals to avoid false symbol matches."""
+    out: list[str] = []
+    i = 0
+    n = len(line)
+
+    while i < n:
+        if state.in_block_comment:
+            end = line.find("*/", i)
+            if end == -1:
+                out.append(" " * (n - i))
+                break
+            out.append(" " * (end + 2 - i))
+            i = end + 2
+            state.in_block_comment = False
+            continue
+
+        if state.in_multiline_string:
+            delim = state.in_multiline_string
+            end = line.find(delim, i)
+            if end == -1:
+                out.append(" " * (n - i))
+                break
+            out.append(" " * (end + len(delim) - i))
+            i = end + len(delim)
+            state.in_multiline_string = None
+            continue
+
+        if line.startswith("//", i):
+            out.append(" " * (n - i))
+            break
+
+        if line.startswith("/*", i):
+            out.append("  ")
+            i += 2
+            state.in_block_comment = True
+            continue
+
+        if line.startswith("r'''", i) or line.startswith("R'''", i):
+            out.append(" " * 4)
+            i += 4
+            state.in_multiline_string = "'''"
+            continue
+
+        if line.startswith('r"""', i) or line.startswith('R"""', i):
+            out.append(" " * 4)
+            i += 4
+            state.in_multiline_string = '"""'
+            continue
+
+        if line.startswith("'''", i):
+            out.append(" " * 3)
+            i += 3
+            state.in_multiline_string = "'''"
+            continue
+
+        if line.startswith('"""', i):
+            out.append(" " * 3)
+            i += 3
+            state.in_multiline_string = '"""'
+            continue
+
+        if line.startswith("r'", i) or line.startswith("R'", i):
+            out.append(" " * 2)
+            i += 2
+            while i < n:
+                out.append(" ")
+                if line[i] == "'":
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        if line.startswith('r"', i) or line.startswith('R"', i):
+            out.append(" " * 2)
+            i += 2
+            while i < n:
+                out.append(" ")
+                if line[i] == '"':
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        if line[i] in {"'", '"'}:
+            quote = line[i]
+            out.append(" ")
+            i += 1
+            escaped = False
+            while i < n:
+                ch = line[i]
+                out.append(" ")
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        out.append(line[i])
+        i += 1
+
+    return "".join(out)
 
 
 def audit_file(target_root: Path, file_path: Path) -> list[dict]:
@@ -105,6 +247,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
     lines = file_path.read_text(encoding="utf-8").splitlines()
     has_material_import = False
     has_cupertino_import = False
+    shadcn_aliases: set[str] = set()
 
     for idx, line in enumerate(lines, start=1):
         if MATERIAL_IMPORT_RE.search(line):
@@ -117,19 +260,24 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
                 {"file": rel, "line": idx, "kind": "import", "symbol": "cupertino.dart"}
             )
             has_cupertino_import = True
+        shadcn_alias = SHADCN_IMPORT_ALIAS_RE.search(line)
+        if shadcn_alias:
+            shadcn_aliases.add(shadcn_alias.group(1))
 
     # Only scan ambiguous symbol names when import confirms framework usage.
     if not has_material_import and not has_cupertino_import:
         return findings
 
+    scan_state = ScanState()
     for idx, line in enumerate(lines, start=1):
         stripped = line.strip()
         if stripped.startswith("import ") or stripped.startswith("export "):
             continue
 
+        sanitized = sanitize_line_for_symbol_scan(line, scan_state)
         if has_material_import:
             for symbol in MATERIAL_SYMBOLS:
-                if has_symbol(line, symbol):
+                if has_symbol(sanitized, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,
@@ -141,7 +289,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
 
         if has_cupertino_import:
             for symbol in CUPERTINO_SYMBOLS:
-                if has_symbol(line, symbol):
+                if has_symbol(sanitized, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,

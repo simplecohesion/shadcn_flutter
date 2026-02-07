@@ -1,0 +1,4 @@
+interface:
+  display_name: "shadcn_flutter UI Expert"
+  short_description: "Design and implement shadcn_flutter UI patterns"
+  default_prompt: "Select and implement shadcn_flutter components, layout, typography, and theme decisions using local docs-first guidance and consistent design-system defaults."

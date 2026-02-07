@@ -17,6 +17,8 @@ python3 scripts/audit_material_usage.py --target-root <app-root> --scope lib --j
 
 Search guidance:
 ```bash
+# Prefer tool-native search (for example Grep/Glob) when available.
+# If shell search is needed:
 rg "package:flutter/(material|cupertino)\.dart" lib
 # fallback if rg is unavailable:
 grep -R "package:flutter/material.dart\|package:flutter/cupertino.dart" lib
@@ -72,3 +74,5 @@ Do not mark complete until all are true:
 3. `flutter analyze` passes
 4. Targeted tests pass or are explicitly waived by user
 5. Final audit report is clean or exactly matches approved exemptions
+
+After all done gates pass, hand off ongoing shadcn-native feature and UI work to `shadcn-flutter-ui-expert`.

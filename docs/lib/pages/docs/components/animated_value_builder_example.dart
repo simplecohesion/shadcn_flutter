@@ -25,7 +25,7 @@ class AnimatedValueBuilderExample extends StatelessWidget {
         WidgetUsageExample(
           title: 'Example with Initial Value',
           path:
-              'lib/pages/docs/components/animated_value_builder/animated_value_builder_example_1.dart',
+              'lib/pages/docs/components/animated_value_builder/animated_value_builder_example_2.dart',
           child: AnimatedValueBuilderExample2(),
         ),
       ],

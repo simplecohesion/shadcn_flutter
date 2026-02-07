@@ -1,6 +1,6 @@
 ---
 name: material-to-shadcn-flutter
-description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_flutter with strict replacement in app runtime code. Use when requests include converting screens, widgets, themes, or app shells from Material/Cupertino to shadcn_flutter, auditing migration progress, or completing a full UI refactor to shadcn_flutter-only components.
+description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_flutter with strict replacement in app runtime code. Use only when requests include converting screens, widgets, themes, or app shells from Material/Cupertino to shadcn_flutter, auditing migration progress, or completing a full UI refactor to shadcn_flutter-only components. Do not use for shadcn-native component choice or design-system tuning requests.
 ---
 
 # Material to shadcn_flutter
@@ -9,10 +9,17 @@ description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_
 
 Execute agentic, code-editing migration workflows that replace Material/Cupertino UI usage with shadcn_flutter components and theming.
 
-Use local repository documentation as source of truth, in this priority order:
-1. `docs/lib` example Dart sources
-2. `.guides` API/example markdown
-3. `docs/public/llms-full.txt` for broad lookup/backfill
+Use shadcn documentation with this source priority:
+1. `<BUNDLED_DOCS_ROOT>/docs/lib` example Dart sources
+2. `<BUNDLED_DOCS_ROOT>/.guides` API/example markdown
+3. `<BUNDLED_DOCS_ROOT>/docs/public/llms-full.txt` for broad lookup/backfill
+
+For shadcn-native implementation requests that are not migration tasks, use `shadcn-flutter-ui-expert`.
+
+## Portability Setup
+
+Default behavior is self-contained: shared bundled snapshot is used automatically.
+`<BUNDLED_DOCS_ROOT> = shadcn-flutter-knowledge/assets/docs_snapshot`
 
 ## Defaults
 
@@ -24,7 +31,8 @@ Apply these defaults unless the user explicitly overrides them:
 
 ## Command Guidance
 
-Prefer `rg` for search and file discovery.
+Prefer your environment's native code-search tools first (for example Grep/Glob in tool-native environments).
+If shell search is needed, prefer `rg`.
 If `rg` is unavailable, use `grep -R` as fallback.
 
 ## Workflow
@@ -37,7 +45,7 @@ Follow this loop until done:
 5. Re-audit and repeat
 
 Use `scripts/audit_material_usage.py` for deterministic auditing.
-Use `scripts/build_component_index.py` and `references/component-index.json` to resolve component examples quickly.
+Use shared canonical index resources to resolve component examples quickly.
 
 Detailed procedure is in `references/migration-workflow.md`.
 
@@ -68,7 +76,8 @@ Declare migration complete only when all are true:
 Use these bundled resources directly:
 - `references/migration-workflow.md` for phase-by-phase execution
 - `references/material-to-shadcn-map.md` for widget replacement decisions
-- `references/source-priority.md` for source precedence and conflict handling
-- `references/component-index.json` for fast component/example lookup
+- `references/source-priority.md` for migration-specific source usage rules
+- Shared knowledge canonical index for fast lookup (`shadcn-flutter-knowledge/references/component-index.json`)
+- Shared knowledge canonical index generator (`shadcn-flutter-knowledge/scripts/build_component_index.py`)
 - `scripts/audit_material_usage.py` for strict migration audits
-- `scripts/build_component_index.py` to regenerate component index when docs update
+- `agents/openai.yaml` default prompt for OpenAI runtime baseline behavior
