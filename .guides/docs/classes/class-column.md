@@ -27,6 +27,6 @@ description: "A widget that displays its children in a vertical array."
 ///  * [PaintOrder], to control the paint order of children.
 class Column extends Flex {
   /// Creates a vertical array of children with paint order support.
-  const Column({super.key, super.mainAxisAlignment, super.mainAxisSize, super.crossAxisAlignment, super.textDirection, super.verticalDirection, super.textBaseline, super.spacing, super.children});
+  const Column({super.key, super.mainAxisAlignment, super.mainAxisSize, super.crossAxisAlignment, super.textDirection, super.verticalDirection, super.textBaseline, super.spacing, super.children, super.clipBehavior});
 }
 ```

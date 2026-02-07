@@ -27,6 +27,6 @@ description: "A widget that displays its children in a horizontal array."
 ///  * [PaintOrder], to control the paint order of children.
 class Row extends Flex {
   /// Creates a horizontal array of children with paint order support.
-  const Row({super.key, super.mainAxisAlignment, super.mainAxisSize, super.crossAxisAlignment, super.textDirection, super.verticalDirection, super.textBaseline, super.spacing, super.children});
+  const Row({super.key, super.mainAxisAlignment, super.mainAxisSize, super.crossAxisAlignment, super.textDirection, super.verticalDirection, super.textBaseline, super.spacing, super.children, super.clipBehavior});
 }
 ```

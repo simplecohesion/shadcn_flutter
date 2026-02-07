@@ -21,6 +21,8 @@ mixin PaintOrderMixin on rendering.RenderBox {
   /// natural layout order. Children with a positive paint order are painted
   /// above them.
   void buildSortedLinkedList();
+  /// Optional clip behavior used by [paintSorted].
+  Clip? get optionalClipBehavior;
   /// Paints children in sorted paint order.
   void paintSorted(rendering.PaintingContext context, Offset offset);
   /// Hit tests children in reverse sorted paint order (top-most first).

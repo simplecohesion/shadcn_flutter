@@ -1,0 +1,4 @@
+interface:
+  display_name: "Material to shadcn_flutter"
+  short_description: "Strict Flutter UI migration to shadcn_flutter"
+  default_prompt: "Refactor Flutter app UI from Material/Cupertino to shadcn_flutter using strict replacement and local shadcn_flutter docs as source of truth."

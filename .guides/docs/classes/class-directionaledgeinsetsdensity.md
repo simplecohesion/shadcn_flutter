@@ -23,7 +23,7 @@ class DirectionalEdgeInsetsDensity extends EdgeInsetsDirectional implements Dens
   /// All values default to 0.0 (no padding).
   const DirectionalEdgeInsetsDensity.only({super.start = 0.0, super.top = 0.0, super.end = 0.0, super.bottom = 0.0});
   /// Creates directional density insets with the same value on all sides.
-  const DirectionalEdgeInsetsDensity.all(double value);
+  const DirectionalEdgeInsetsDensity.all(super.value);
   /// Creates directional density insets with symmetric values.
   const DirectionalEdgeInsetsDensity.symmetric({super.vertical = 0.0, super.horizontal = 0.0});
   EdgeInsetsDirectional resolveDensity(double basePadding);

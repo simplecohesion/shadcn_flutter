@@ -9,6 +9,7 @@ class RenderFlex extends rendering.RenderFlex with PaintOrderMixin {
   /// Creates a flex render object with paint order support.
   RenderFlex({super.children, super.direction, super.mainAxisSize, super.mainAxisAlignment, super.crossAxisAlignment, super.textDirection, super.verticalDirection, super.textBaseline, super.clipBehavior, super.spacing});
   rendering.RenderBox? get paintOrderFirstChild;
+  Clip? get optionalClipBehavior;
   void setupParentData(rendering.RenderBox child);
   void performLayout();
   void paint(rendering.PaintingContext context, Offset offset);
