@@ -22,6 +22,11 @@ from typing import Iterable
 COMPONENT_DOC_ALIASES: dict[str, list[str]] = {
     # docs wrapper is `app`, API class is `ShadcnApp`
     "app": ["shadcnapp"],
+    # wrapper/route names can differ from class docs
+    "chat": ["chatbubble", "chatgroup"],
+    "input": ["textfield"],
+    "resizable": ["resizablepanel", "resizablepane"],
+    "tree": ["treeview", "treenode", "treeitem"],
 }
 
 REQUIRED_MARKERS = [
@@ -86,6 +91,19 @@ def extract_constructor_blocks(text: str, constructor_name: str) -> list[str]:
 def extract_field(block: str, field: str) -> str | None:
     match = re.search(rf"\b{re.escape(field)}\s*:\s*'([^']+)'", block)
     return match.group(1) if match else None
+
+
+def normalize_example_path(path: str) -> str:
+    path = path.strip()
+    if path.startswith("./"):
+        path = path[2:]
+    if path.startswith("/"):
+        path = path.lstrip("/")
+    if path.startswith("docs/"):
+        return path
+    if path.startswith("lib/"):
+        return f"docs/{path}"
+    return path
 
 
 def guide_path_for_example(docs_root: Path, example_path: str) -> str | None:
@@ -169,9 +187,10 @@ def parse_component_wrapper(docs_root: Path, wrapper_path: Path) -> dict | None:
     example_entries: list[dict] = []
     for block in extract_constructor_blocks(text, "WidgetUsageExample"):
         title = extract_field(block, "title") or "Untitled Example"
-        path = extract_field(block, "path")
-        if not path:
+        raw_path = extract_field(block, "path")
+        if not raw_path:
             continue
+        path = normalize_example_path(raw_path)
         example_entries.append(
             {
                 "title": title,

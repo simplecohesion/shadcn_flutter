@@ -48,6 +48,7 @@ Theme references:
 | `Switch` | shadcn `Switch` (same name; import-swap + API adjustment) |
 | `Slider` | shadcn `Slider` (same name; import-swap + API adjustment) |
 | `Form` | shadcn `Form` (same name; import-swap + API adjustment) |
+| `SearchBar`, `SearchAnchor` | shadcn `Command` / `Autocomplete` patterns (compose with `Input` + overlay where needed) |
 | `showDatePicker` | shadcn `DatePicker` patterns/components |
 | `showTimePicker` | shadcn `TimePicker` patterns/components |
 

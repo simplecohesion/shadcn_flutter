@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 MATERIAL_IMPORT_RE = re.compile(r"^\s*import\s+['\"]package:flutter/material\.dart['\"]\s*;")
@@ -125,6 +126,120 @@ def has_symbol(line: str, symbol: str, shadcn_aliases: set[str] | None = None) -
     return False
 
 
+@dataclass
+class ScanState:
+    in_block_comment: bool = False
+    in_multiline_string: str | None = None
+
+
+def sanitize_line_for_symbol_scan(line: str, state: ScanState) -> str:
+    """Strip comments and string literals to avoid false symbol matches."""
+    out: list[str] = []
+    i = 0
+    n = len(line)
+
+    while i < n:
+        if state.in_block_comment:
+            end = line.find("*/", i)
+            if end == -1:
+                out.append(" " * (n - i))
+                break
+            out.append(" " * (end + 2 - i))
+            i = end + 2
+            state.in_block_comment = False
+            continue
+
+        if state.in_multiline_string:
+            delim = state.in_multiline_string
+            end = line.find(delim, i)
+            if end == -1:
+                out.append(" " * (n - i))
+                break
+            out.append(" " * (end + len(delim) - i))
+            i = end + len(delim)
+            state.in_multiline_string = None
+            continue
+
+        if line.startswith("//", i):
+            out.append(" " * (n - i))
+            break
+
+        if line.startswith("/*", i):
+            out.append("  ")
+            i += 2
+            state.in_block_comment = True
+            continue
+
+        if line.startswith("r'''", i) or line.startswith("R'''", i):
+            out.append(" " * 4)
+            i += 4
+            state.in_multiline_string = "'''"
+            continue
+
+        if line.startswith('r"""', i) or line.startswith('R"""', i):
+            out.append(" " * 4)
+            i += 4
+            state.in_multiline_string = '"""'
+            continue
+
+        if line.startswith("'''", i):
+            out.append(" " * 3)
+            i += 3
+            state.in_multiline_string = "'''"
+            continue
+
+        if line.startswith('"""', i):
+            out.append(" " * 3)
+            i += 3
+            state.in_multiline_string = '"""'
+            continue
+
+        if line.startswith("r'", i) or line.startswith("R'", i):
+            out.append(" " * 2)
+            i += 2
+            while i < n:
+                out.append(" ")
+                if line[i] == "'":
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        if line.startswith('r"', i) or line.startswith('R"', i):
+            out.append(" " * 2)
+            i += 2
+            while i < n:
+                out.append(" ")
+                if line[i] == '"':
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        if line[i] in {"'", '"'}:
+            quote = line[i]
+            out.append(" ")
+            i += 1
+            escaped = False
+            while i < n:
+                ch = line[i]
+                out.append(" ")
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == quote:
+                    i += 1
+                    break
+                i += 1
+            continue
+
+        out.append(line[i])
+        i += 1
+
+    return "".join(out)
+
+
 def audit_file(target_root: Path, file_path: Path) -> list[dict]:
     findings: list[dict] = []
     rel = file_path.relative_to(target_root).as_posix()
@@ -153,14 +268,16 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
     if not has_material_import and not has_cupertino_import:
         return findings
 
+    scan_state = ScanState()
     for idx, line in enumerate(lines, start=1):
         stripped = line.strip()
         if stripped.startswith("import ") or stripped.startswith("export "):
             continue
 
+        sanitized = sanitize_line_for_symbol_scan(line, scan_state)
         if has_material_import:
             for symbol in MATERIAL_SYMBOLS:
-                if has_symbol(line, symbol, shadcn_aliases):
+                if has_symbol(sanitized, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,
@@ -172,7 +289,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
 
         if has_cupertino_import:
             for symbol in CUPERTINO_SYMBOLS:
-                if has_symbol(line, symbol, shadcn_aliases):
+                if has_symbol(sanitized, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,

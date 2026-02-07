@@ -5,7 +5,7 @@
     "example_entries": [
       {
         "title": "Accordion Example",
-        "path": "lib/pages/docs/components/accordion/accordion_example_1.dart",
+        "path": "docs/lib/pages/docs/components/accordion/accordion_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-accordion-accordion_example_1.md"
       }
     ],
@@ -19,12 +19,12 @@
     "example_entries": [
       {
         "title": "Alert Example",
-        "path": "lib/pages/docs/components/alert/alert_example_1.dart",
+        "path": "docs/lib/pages/docs/components/alert/alert_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-alert-alert_example_1.md"
       },
       {
         "title": "Alert Example with destructive",
-        "path": "lib/pages/docs/components/alert/alert_example_2.dart",
+        "path": "docs/lib/pages/docs/components/alert/alert_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-alert-alert_example_2.md"
       }
     ],
@@ -38,7 +38,7 @@
     "example_entries": [
       {
         "title": "Alert Dialog Example",
-        "path": "lib/pages/docs/components/alert_dialog/alert_dialog_example_1.dart",
+        "path": "docs/lib/pages/docs/components/alert_dialog/alert_dialog_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-alert_dialog-alert_dialog_example_1.md"
       }
     ],
@@ -53,12 +53,12 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/animated_value_builder/animated_value_builder_example_1.dart",
+        "path": "docs/lib/pages/docs/components/animated_value_builder/animated_value_builder_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-animated_value_builder-animated_value_builder_example_1.md"
       },
       {
         "title": "Example with Initial Value",
-        "path": "lib/pages/docs/components/animated_value_builder/animated_value_builder_example_2.dart",
+        "path": "docs/lib/pages/docs/components/animated_value_builder/animated_value_builder_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-animated_value_builder-animated_value_builder_example_2.md"
       }
     ],
@@ -72,12 +72,12 @@
     "example_entries": [
       {
         "title": "Simple app Example",
-        "path": "lib/pages/docs/components/app/app_example_1.dart",
+        "path": "docs/lib/pages/docs/components/app/app_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-app-app_example_1.md"
       },
       {
         "title": "App Example with Custom Theme",
-        "path": "lib/pages/docs/components/app/app_example_2.dart",
+        "path": "docs/lib/pages/docs/components/app/app_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-app-app_example_2.md"
       }
     ],
@@ -91,7 +91,7 @@
     "example_entries": [
       {
         "title": "Example 1",
-        "path": "lib/pages/docs/components/app_bar/app_bar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/app_bar/app_bar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-app_bar-app_bar_example_1.md"
       }
     ],
@@ -105,7 +105,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/autocomplete/autocomplete_example_1.dart",
+        "path": "docs/lib/pages/docs/components/autocomplete/autocomplete_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-autocomplete-autocomplete_example_1.md"
       }
     ],
@@ -119,17 +119,17 @@
     "example_entries": [
       {
         "title": "Avatar Example",
-        "path": "lib/pages/docs/components/avatar/avatar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/avatar/avatar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-avatar-avatar_example_1.md"
       },
       {
         "title": "Avatar Example with Username Initials",
-        "path": "lib/pages/docs/components/avatar/avatar_example_2.dart",
+        "path": "docs/lib/pages/docs/components/avatar/avatar_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-avatar-avatar_example_2.md"
       },
       {
         "title": "Avatar Example with Badge",
-        "path": "lib/pages/docs/components/avatar/avatar_example_3.dart",
+        "path": "docs/lib/pages/docs/components/avatar/avatar_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-avatar-avatar_example_3.md"
       }
     ],
@@ -143,7 +143,7 @@
     "example_entries": [
       {
         "title": "Avatar Group Example 1",
-        "path": "lib/pages/docs/components/avatar_group/avatar_group_example_1.dart",
+        "path": "docs/lib/pages/docs/components/avatar_group/avatar_group_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-avatar_group-avatar_group_example_1.md"
       }
     ],
@@ -158,22 +158,22 @@
     "example_entries": [
       {
         "title": "Primary Badge Example",
-        "path": "lib/pages/docs/components/badge/badge_example_1.dart",
+        "path": "docs/lib/pages/docs/components/badge/badge_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-badge-badge_example_1.md"
       },
       {
         "title": "Secondary Badge Example",
-        "path": "lib/pages/docs/components/badge/badge_example_2.dart",
+        "path": "docs/lib/pages/docs/components/badge/badge_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-badge-badge_example_2.md"
       },
       {
         "title": "Outline Badge Example",
-        "path": "lib/pages/docs/components/badge/badge_example_3.dart",
+        "path": "docs/lib/pages/docs/components/badge/badge_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-badge-badge_example_3.md"
       },
       {
         "title": "Destructive Badge Example",
-        "path": "lib/pages/docs/components/badge/badge_example_4.dart",
+        "path": "docs/lib/pages/docs/components/badge/badge_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-badge-badge_example_4.md"
       }
     ],
@@ -185,7 +185,7 @@
     "example_entries": [
       {
         "title": "Breadcrumb Example",
-        "path": "lib/pages/docs/components/breadcrumb/breadcrumb_example_1.dart",
+        "path": "docs/lib/pages/docs/components/breadcrumb/breadcrumb_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-breadcrumb-breadcrumb_example_1.md"
       }
     ],
@@ -199,87 +199,87 @@
     "example_entries": [
       {
         "title": "Primary Button Example",
-        "path": "lib/pages/docs/components/button/button_example_1.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_1.md"
       },
       {
         "title": "Secondary Button Example",
-        "path": "lib/pages/docs/components/button/button_example_2.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_2.md"
       },
       {
         "title": "Outline Button Example",
-        "path": "lib/pages/docs/components/button/button_example_3.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_3.md"
       },
       {
         "title": "Ghost Button Example",
-        "path": "lib/pages/docs/components/button/button_example_4.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_4.md"
       },
       {
         "title": "Destructive Button Example",
-        "path": "lib/pages/docs/components/button/button_example_5.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_5.md"
       },
       {
         "title": "Link Button Example",
-        "path": "lib/pages/docs/components/button/button_example_6.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_6.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_6.md"
       },
       {
         "title": "Text Button Example",
-        "path": "lib/pages/docs/components/button/button_example_12.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_12.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_12.md"
       },
       {
         "title": "Disabled Button Example",
-        "path": "lib/pages/docs/components/button/button_example_7.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_7.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_7.md"
       },
       {
         "title": "Icon Button Example",
-        "path": "lib/pages/docs/components/button/button_example_8.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_8.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_8.md"
       },
       {
         "title": "Icon Button with Label Example",
-        "path": "lib/pages/docs/components/button/button_example_9.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_9.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_9.md"
       },
       {
         "title": "Button Size Example",
-        "path": "lib/pages/docs/components/button/button_example_10.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_10.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_10.md"
       },
       {
         "title": "Button Density Example",
-        "path": "lib/pages/docs/components/button/button_example_11.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_11.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_11.md"
       },
       {
         "title": "Button Shape Example",
-        "path": "lib/pages/docs/components/button/button_example_13.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_13.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_13.md"
       },
       {
         "title": "Button Group Example",
-        "path": "lib/pages/docs/components/button/button_example_14.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_14.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_14.md"
       },
       {
         "title": "Button Stated Example",
-        "path": "lib/pages/docs/components/button/button_example_15.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_15.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_15.md"
       },
       {
         "title": "Card Button Example",
-        "path": "lib/pages/docs/components/button/button_example_16.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_16.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_16.md"
       },
       {
         "title": "Custom Button Example",
-        "path": "lib/pages/docs/components/button/button_example_17.dart",
+        "path": "docs/lib/pages/docs/components/button/button_example_17.dart",
         "guide_markdown_path": ".guides/docs/examples/example-button-button_example_17.md"
       }
     ],
@@ -293,22 +293,22 @@
     "example_entries": [
       {
         "title": "Range Calendar Example",
-        "path": "lib/pages/docs/components/calendar/calendar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/calendar/calendar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-calendar-calendar_example_1.md"
       },
       {
         "title": "Single Calendar Example",
-        "path": "lib/pages/docs/components/calendar/calendar_example_2.dart",
+        "path": "docs/lib/pages/docs/components/calendar/calendar_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-calendar-calendar_example_2.md"
       },
       {
         "title": "Multiple Calendar Example",
-        "path": "lib/pages/docs/components/calendar/calendar_example_3.dart",
+        "path": "docs/lib/pages/docs/components/calendar/calendar_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-calendar-calendar_example_3.md"
       },
       {
         "title": "Calendar Example",
-        "path": "lib/pages/docs/components/calendar/calendar_example_4.dart",
+        "path": "docs/lib/pages/docs/components/calendar/calendar_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-calendar-calendar_example_4.md"
       }
     ],
@@ -322,7 +322,7 @@
     "example_entries": [
       {
         "title": "Card Example",
-        "path": "lib/pages/docs/components/card/card_example_1.dart",
+        "path": "docs/lib/pages/docs/components/card/card_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-card-card_example_1.md"
       }
     ],
@@ -336,7 +336,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/card_image/card_image_example_1.dart",
+        "path": "docs/lib/pages/docs/components/card_image/card_image_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-card_image-card_image_example_1.md"
       }
     ],
@@ -351,22 +351,22 @@
     "example_entries": [
       {
         "title": "Horizontal Carousel Example",
-        "path": "lib/pages/docs/components/carousel/carousel_example_1.dart",
+        "path": "docs/lib/pages/docs/components/carousel/carousel_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-carousel-carousel_example_1.md"
       },
       {
         "title": "Vertical Carousel Example",
-        "path": "lib/pages/docs/components/carousel/carousel_example_2.dart",
+        "path": "docs/lib/pages/docs/components/carousel/carousel_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-carousel-carousel_example_2.md"
       },
       {
         "title": "Fading Carousel Example",
-        "path": "lib/pages/docs/components/carousel/carousel_example_3.dart",
+        "path": "docs/lib/pages/docs/components/carousel/carousel_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-carousel-carousel_example_3.md"
       },
       {
         "title": "Continuous Sliding Carousel Example",
-        "path": "lib/pages/docs/components/carousel/carousel_example_4.dart",
+        "path": "docs/lib/pages/docs/components/carousel/carousel_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-carousel-carousel_example_4.md"
       }
     ],
@@ -380,16 +380,19 @@
     "example_entries": [
       {
         "title": "Chat Example",
-        "path": "lib/pages/docs/components/chat/chat_example_2.dart",
+        "path": "docs/lib/pages/docs/components/chat/chat_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-chat-chat_example_2.md"
       },
       {
         "title": "Sandbox Chat Example",
-        "path": "lib/pages/docs/components/chat/chat_example_1.dart",
+        "path": "docs/lib/pages/docs/components/chat/chat_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-chat-chat_example_1.md"
       }
     ],
-    "api_docs": []
+    "api_docs": [
+      ".guides/docs/classes/class-chatbubble.md",
+      ".guides/docs/classes/class-chatgroup.md"
+    ]
   },
   {
     "component_slug": "checkbox",
@@ -397,12 +400,12 @@
     "example_entries": [
       {
         "title": "Checkbox Example",
-        "path": "lib/pages/docs/components/checkbox/checkbox_example_1.dart",
+        "path": "docs/lib/pages/docs/components/checkbox/checkbox_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-checkbox-checkbox_example_1.md"
       },
       {
         "title": "Checkbox Example with Tristate",
-        "path": "lib/pages/docs/components/checkbox/checkbox_example_2.dart",
+        "path": "docs/lib/pages/docs/components/checkbox/checkbox_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-checkbox-checkbox_example_2.md"
       }
     ],
@@ -416,7 +419,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/chip/chip_example_1.dart",
+        "path": "docs/lib/pages/docs/components/chip/chip_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-chip-chip_example_1.md"
       }
     ],
@@ -430,7 +433,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/chip_input/chip_input_example_1.dart",
+        "path": "docs/lib/pages/docs/components/chip_input/chip_input_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-chip_input-chip_input_example_1.md"
       }
     ],
@@ -445,12 +448,12 @@
     "example_entries": [
       {
         "title": "Circular Progress Example",
-        "path": "lib/pages/docs/components/circular_progress/circular_progress_example_1.dart",
+        "path": "docs/lib/pages/docs/components/circular_progress/circular_progress_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-circular_progress-circular_progress_example_1.md"
       },
       {
         "title": "Circular Progress with Value Example",
-        "path": "lib/pages/docs/components/circular_progress/circular_progress_example_2.dart",
+        "path": "docs/lib/pages/docs/components/circular_progress/circular_progress_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-circular_progress-circular_progress_example_2.md"
       }
     ],
@@ -464,7 +467,7 @@
     "example_entries": [
       {
         "title": "Code Snippet Example",
-        "path": "lib/pages/docs/components/code_snippet/code_snippet_example_1.dart",
+        "path": "docs/lib/pages/docs/components/code_snippet/code_snippet_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-code_snippet-code_snippet_example_1.md"
       }
     ],
@@ -478,7 +481,7 @@
     "example_entries": [
       {
         "title": "Collapsible Example",
-        "path": "lib/pages/docs/components/collapsible/collapsible_example_1.dart",
+        "path": "docs/lib/pages/docs/components/collapsible/collapsible_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-collapsible-collapsible_example_1.md"
       }
     ],
@@ -492,17 +495,17 @@
     "example_entries": [
       {
         "title": "Color Input Example",
-        "path": "lib/pages/docs/components/color_picker/color_picker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/color_picker/color_picker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-color_picker-color_picker_example_1.md"
       },
       {
         "title": "Screen Color Picker Example",
-        "path": "lib/pages/docs/components/color_picker/color_picker_example_2.dart",
+        "path": "docs/lib/pages/docs/components/color_picker/color_picker_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-color_picker-color_picker_example_2.md"
       },
       {
         "title": "Color Picker Trigger Example",
-        "path": "lib/pages/docs/components/color_picker/color_picker_example_3.dart",
+        "path": "docs/lib/pages/docs/components/color_picker/color_picker_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-color_picker-color_picker_example_3.md"
       }
     ],
@@ -516,7 +519,7 @@
     "example_entries": [
       {
         "title": "Command Example",
-        "path": "lib/pages/docs/components/command/command_example_1.dart",
+        "path": "docs/lib/pages/docs/components/command/command_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-command-command_example_1.md"
       }
     ],
@@ -530,7 +533,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/context_menu/context_menu_example_1.dart",
+        "path": "docs/lib/pages/docs/components/context_menu/context_menu_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-context_menu-context_menu_example_1.md"
       }
     ],
@@ -544,12 +547,12 @@
     "example_entries": [
       {
         "title": "Date Picker Example",
-        "path": "lib/pages/docs/components/date_picker/date_picker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/date_picker/date_picker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-date_picker-date_picker_example_1.md"
       },
       {
         "title": "Date Range Picker Example",
-        "path": "lib/pages/docs/components/date_picker/date_picker_example_2.dart",
+        "path": "docs/lib/pages/docs/components/date_picker/date_picker_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-date_picker-date_picker_example_2.md"
       }
     ],
@@ -563,7 +566,7 @@
     "example_entries": [
       {
         "title": "Dialog Example",
-        "path": "lib/pages/docs/components/dialog/dialog_example_1.dart",
+        "path": "docs/lib/pages/docs/components/dialog/dialog_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-dialog-dialog_example_1.md"
       }
     ],
@@ -575,17 +578,17 @@
     "example_entries": [
       {
         "title": "Horizontal Divider Example",
-        "path": "lib/pages/docs/components/divider/divider_example_1.dart",
+        "path": "docs/lib/pages/docs/components/divider/divider_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-divider-divider_example_1.md"
       },
       {
         "title": "Vertical Divider Example",
-        "path": "lib/pages/docs/components/divider/divider_example_2.dart",
+        "path": "docs/lib/pages/docs/components/divider/divider_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-divider-divider_example_2.md"
       },
       {
         "title": "Divider with Text Example",
-        "path": "lib/pages/docs/components/divider/divider_example_3.dart",
+        "path": "docs/lib/pages/docs/components/divider/divider_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-divider-divider_example_3.md"
       }
     ],
@@ -599,7 +602,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/dot_indicator/dot_indicator_example_1.dart",
+        "path": "docs/lib/pages/docs/components/dot_indicator/dot_indicator_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-dot_indicator-dot_indicator_example_1.md"
       }
     ],
@@ -613,7 +616,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/drawer/drawer_example_1.dart",
+        "path": "docs/lib/pages/docs/components/drawer/drawer_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-drawer-drawer_example_1.md"
       }
     ],
@@ -625,7 +628,7 @@
     "example_entries": [
       {
         "title": "Dropdown Menu Example",
-        "path": "lib/pages/docs/components/dropdown_menu/dropdown_menu_example_1.dart",
+        "path": "docs/lib/pages/docs/components/dropdown_menu/dropdown_menu_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-dropdown_menu-dropdown_menu_example_1.md"
       }
     ],
@@ -639,7 +642,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/expandable_sidebar/expandable_sidebar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/expandable_sidebar/expandable_sidebar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-expandable_sidebar-expandable_sidebar_example_1.md"
       }
     ],
@@ -651,12 +654,12 @@
     "example_entries": [
       {
         "title": "Material Example",
-        "path": "lib/pages/docs/components/material/material_example_1.dart",
+        "path": "docs/lib/pages/docs/components/material/material_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-material-material_example_1.md"
       },
       {
         "title": "Cupertino Example",
-        "path": "lib/pages/docs/components/material/cupertino_example_1.dart",
+        "path": "docs/lib/pages/docs/components/material/cupertino_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-material-cupertino_example_1.md"
       }
     ],
@@ -668,17 +671,17 @@
     "example_entries": [
       {
         "title": "Form Example (Table Layout)",
-        "path": "lib/pages/docs/components/form/form_example_1.dart",
+        "path": "docs/lib/pages/docs/components/form/form_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-form-form_example_1.md"
       },
       {
         "title": "Form Example (Column Layout)",
-        "path": "lib/pages/docs/components/form/form_example_2.dart",
+        "path": "docs/lib/pages/docs/components/form/form_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-form-form_example_2.md"
       },
       {
         "title": "Validation Mode Example",
-        "path": "lib/pages/docs/components/form/form_example_3.dart",
+        "path": "docs/lib/pages/docs/components/form/form_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-form-form_example_3.md"
       }
     ],
@@ -692,22 +695,22 @@
     "example_entries": [
       {
         "title": "Formatted Input Example",
-        "path": "lib/pages/docs/components/formatted_input/formatted_input_example_1.dart",
+        "path": "docs/lib/pages/docs/components/formatted_input/formatted_input_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-formatted_input-formatted_input_example_1.md"
       },
       {
         "title": "Date Input Example",
-        "path": "lib/pages/docs/components/formatted_input/formatted_input_example_2.dart",
+        "path": "docs/lib/pages/docs/components/formatted_input/formatted_input_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-formatted_input-formatted_input_example_2.md"
       },
       {
         "title": "Time Input Example",
-        "path": "lib/pages/docs/components/formatted_input/formatted_input_example_3.dart",
+        "path": "docs/lib/pages/docs/components/formatted_input/formatted_input_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-formatted_input-formatted_input_example_3.md"
       },
       {
         "title": "Duration Input Example",
-        "path": "lib/pages/docs/components/formatted_input/formatted_input_example_4.dart",
+        "path": "docs/lib/pages/docs/components/formatted_input/formatted_input_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-formatted_input-formatted_input_example_4.md"
       }
     ],
@@ -721,7 +724,7 @@
     "example_entries": [
       {
         "title": "App Example with GoRouter",
-        "path": "lib/pages/docs/components/app/app_example_3.dart",
+        "path": "docs/lib/pages/docs/components/app/app_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-app-app_example_3.md"
       }
     ],
@@ -733,7 +736,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/hover_card/hover_card_example_1.dart",
+        "path": "docs/lib/pages/docs/components/hover_card/hover_card_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-hover_card-hover_card_example_1.md"
       }
     ],
@@ -749,31 +752,33 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/input/input_example_1.dart",
+        "path": "docs/lib/pages/docs/components/input/input_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input-input_example_1.md"
       },
       {
         "title": "Initial Value Example",
-        "path": "lib/pages/docs/components/input/input_example_2.dart",
+        "path": "docs/lib/pages/docs/components/input/input_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input-input_example_2.md"
       },
       {
         "title": "Features Example",
-        "path": "lib/pages/docs/components/input/input_example_3.dart",
+        "path": "docs/lib/pages/docs/components/input/input_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input-input_example_3.md"
       },
       {
         "title": "Revalidate Form Feature Example",
-        "path": "lib/pages/docs/components/input/input_example_4.dart",
+        "path": "docs/lib/pages/docs/components/input/input_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input-input_example_4.md"
       },
       {
         "title": "Grouped Inputs Example",
-        "path": "lib/pages/docs/components/input/input_example_5.dart",
+        "path": "docs/lib/pages/docs/components/input/input_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input-input_example_5.md"
       }
     ],
-    "api_docs": []
+    "api_docs": [
+      ".guides/docs/classes/class-textfield.md"
+    ]
   },
   {
     "component_slug": "input_otp",
@@ -781,22 +786,22 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/input_otp/input_otp_example_1.dart",
+        "path": "docs/lib/pages/docs/components/input_otp/input_otp_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input_otp-input_otp_example_1.md"
       },
       {
         "title": "Initial Value Example",
-        "path": "lib/pages/docs/components/input_otp/input_otp_example_2.dart",
+        "path": "docs/lib/pages/docs/components/input_otp/input_otp_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input_otp-input_otp_example_2.md"
       },
       {
         "title": "Obscured Example",
-        "path": "lib/pages/docs/components/input_otp/input_otp_example_3.dart",
+        "path": "docs/lib/pages/docs/components/input_otp/input_otp_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input_otp-input_otp_example_3.md"
       },
       {
         "title": "Upper Case Alphabet Example",
-        "path": "lib/pages/docs/components/input_otp/input_otp_example_4.dart",
+        "path": "docs/lib/pages/docs/components/input_otp/input_otp_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-input_otp-input_otp_example_4.md"
       }
     ],
@@ -810,27 +815,27 @@
     "example_entries": [
       {
         "title": "Item Picker Example",
-        "path": "lib/pages/docs/components/item_picker/item_picker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/item_picker/item_picker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-item_picker-item_picker_example_1.md"
       },
       {
         "title": "Dialog Example",
-        "path": "lib/pages/docs/components/item_picker/item_picker_example_2.dart",
+        "path": "docs/lib/pages/docs/components/item_picker/item_picker_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-item_picker-item_picker_example_2.md"
       },
       {
         "title": "Fixed List Item Example",
-        "path": "lib/pages/docs/components/item_picker/item_picker_example_3.dart",
+        "path": "docs/lib/pages/docs/components/item_picker/item_picker_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-item_picker-item_picker_example_3.md"
       },
       {
         "title": "List Layout Example",
-        "path": "lib/pages/docs/components/item_picker/item_picker_example_4.dart",
+        "path": "docs/lib/pages/docs/components/item_picker/item_picker_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-item_picker-item_picker_example_4.md"
       },
       {
         "title": "Form Example",
-        "path": "lib/pages/docs/components/item_picker/item_picker_example_5.dart",
+        "path": "docs/lib/pages/docs/components/item_picker/item_picker_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-item_picker-item_picker_example_5.md"
       }
     ],
@@ -844,7 +849,7 @@
     "example_entries": [
       {
         "title": "Example 1",
-        "path": "lib/pages/docs/components/keyboard_display/keyboard_display_example_1.dart",
+        "path": "docs/lib/pages/docs/components/keyboard_display/keyboard_display_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-keyboard_display-keyboard_display_example_1.md"
       }
     ],
@@ -858,12 +863,12 @@
     "example_entries": [
       {
         "title": "Indeterminate Example",
-        "path": "lib/pages/docs/components/linear_progress/linear_progress_example_1.dart",
+        "path": "docs/lib/pages/docs/components/linear_progress/linear_progress_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-linear_progress-linear_progress_example_1.md"
       },
       {
         "title": "Determinate Example",
-        "path": "lib/pages/docs/components/linear_progress/linear_progress_example_2.dart",
+        "path": "docs/lib/pages/docs/components/linear_progress/linear_progress_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-linear_progress-linear_progress_example_2.md"
       }
     ],
@@ -877,7 +882,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/menubar/menubar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/menubar/menubar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-menubar-menubar_example_1.md"
       }
     ],
@@ -891,17 +896,17 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/multiselect/multiselect_example_1.dart",
+        "path": "docs/lib/pages/docs/components/multiselect/multiselect_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-multiselect-multiselect_example_1.md"
       },
       {
         "title": "Example with search",
-        "path": "lib/pages/docs/components/multiselect/multiselect_example_2.dart",
+        "path": "docs/lib/pages/docs/components/multiselect/multiselect_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-multiselect-multiselect_example_2.md"
       },
       {
         "title": "Asynchronous infinite example",
-        "path": "lib/pages/docs/components/multiselect/multiselect_example_3.dart",
+        "path": "docs/lib/pages/docs/components/multiselect/multiselect_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-multiselect-multiselect_example_3.md"
       }
     ],
@@ -916,7 +921,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/navigation_bar/navigation_bar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/navigation_bar/navigation_bar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-navigation_bar-navigation_bar_example_1.md"
       }
     ],
@@ -930,7 +935,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/navigation_menu/navigation_menu_example_1.dart",
+        "path": "docs/lib/pages/docs/components/navigation_menu/navigation_menu_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-navigation_menu-navigation_menu_example_1.md"
       }
     ],
@@ -944,7 +949,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/navigation_rail/navigation_rail_example_1.dart",
+        "path": "docs/lib/pages/docs/components/navigation_rail/navigation_rail_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-navigation_rail-navigation_rail_example_1.md"
       }
     ],
@@ -958,7 +963,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/navigation_sidebar/navigation_sidebar_example_1.dart",
+        "path": "docs/lib/pages/docs/components/navigation_sidebar/navigation_sidebar_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-navigation_sidebar-navigation_sidebar_example_1.md"
       }
     ],
@@ -972,17 +977,17 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/number_input/number_input_example_1.dart",
+        "path": "docs/lib/pages/docs/components/number_input/number_input_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-number_input-number_input_example_1.md"
       },
       {
         "title": "Stepper Buttons",
-        "path": "lib/pages/docs/components/number_input/number_input_example_2.dart",
+        "path": "docs/lib/pages/docs/components/number_input/number_input_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-number_input-number_input_example_2.md"
       },
       {
         "title": "Leading & Trailing Stepper Buttons",
-        "path": "lib/pages/docs/components/number_input/number_input_example_3.dart",
+        "path": "docs/lib/pages/docs/components/number_input/number_input_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-number_input-number_input_example_3.md"
       }
     ],
@@ -994,12 +999,12 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/number_ticker/number_ticker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/number_ticker/number_ticker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-number_ticker-number_ticker_example_1.md"
       },
       {
         "title": "Flipper Example",
-        "path": "lib/pages/docs/components/number_ticker/number_ticker_example_2.dart",
+        "path": "docs/lib/pages/docs/components/number_ticker/number_ticker_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-number_ticker-number_ticker_example_2.md"
       }
     ],
@@ -1013,7 +1018,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/overflow_marquee/overflow_marquee_example_1.dart",
+        "path": "docs/lib/pages/docs/components/overflow_marquee/overflow_marquee_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-overflow_marquee-overflow_marquee_example_1.md"
       }
     ],
@@ -1027,7 +1032,7 @@
     "example_entries": [
       {
         "title": "Pagination Example",
-        "path": "lib/pages/docs/components/pagination/pagination_example_1.dart",
+        "path": "docs/lib/pages/docs/components/pagination/pagination_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-pagination-pagination_example_1.md"
       }
     ],
@@ -1041,17 +1046,17 @@
     "example_entries": [
       {
         "title": "Basic Paint Order",
-        "path": "lib/pages/docs/components/paint_order/paint_order_example_1.dart",
+        "path": "docs/lib/pages/docs/components/paint_order/paint_order_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-paint_order-paint_order_example_1.md"
       },
       {
         "title": "Interactive Paint Order (Row)",
-        "path": "lib/pages/docs/components/paint_order/paint_order_example_2.dart",
+        "path": "docs/lib/pages/docs/components/paint_order/paint_order_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-paint_order-paint_order_example_2.md"
       },
       {
         "title": "Interactive Paint Order (Stack)",
-        "path": "lib/pages/docs/components/paint_order/paint_order_example_3.dart",
+        "path": "docs/lib/pages/docs/components/paint_order/paint_order_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-paint_order-paint_order_example_3.md"
       }
     ],
@@ -1065,7 +1070,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/phone_input/phone_input_example_1.dart",
+        "path": "docs/lib/pages/docs/components/phone_input/phone_input_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-phone_input-phone_input_example_1.md"
       }
     ],
@@ -1079,7 +1084,7 @@
     "example_entries": [
       {
         "title": "Popover Example",
-        "path": "lib/pages/docs/components/popover/popover_example_1.dart",
+        "path": "docs/lib/pages/docs/components/popover/popover_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-popover-popover_example_1.md"
       }
     ],
@@ -1093,7 +1098,7 @@
     "example_entries": [
       {
         "title": "Progress Example",
-        "path": "lib/pages/docs/components/progress/progress_example_1.dart",
+        "path": "docs/lib/pages/docs/components/progress/progress_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-progress-progress_example_1.md"
       }
     ],
@@ -1107,7 +1112,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/radio_card/radio_card_example_1.dart",
+        "path": "docs/lib/pages/docs/components/radio_card/radio_card_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-radio_card-radio_card_example_1.md"
       }
     ],
@@ -1123,7 +1128,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/radio_group/radio_group_example_1.dart",
+        "path": "docs/lib/pages/docs/components/radio_group/radio_group_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-radio_group-radio_group_example_1.md"
       }
     ],
@@ -1138,7 +1143,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/refresh_trigger/refresh_trigger_example_1.dart",
+        "path": "docs/lib/pages/docs/components/refresh_trigger/refresh_trigger_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-refresh_trigger-refresh_trigger_example_1.md"
       }
     ],
@@ -1152,17 +1157,17 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_1.dart",
+        "path": "docs/lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-repeated_animation_builder-repeated_animation_builder_example_1.md"
       },
       {
         "title": "Reverse Example",
-        "path": "lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_2.dart",
+        "path": "docs/lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-repeated_animation_builder-repeated_animation_builder_example_2.md"
       },
       {
         "title": "Ping-pong Example",
-        "path": "lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_3.dart",
+        "path": "docs/lib/pages/docs/components/repeated_animation_builder/repeated_animation_builder_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-repeated_animation_builder-repeated_animation_builder_example_3.md"
       }
     ],
@@ -1176,41 +1181,44 @@
     "example_entries": [
       {
         "title": "Horizontal Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_1.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_1.md"
       },
       {
         "title": "Vertical Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_2.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_2.md"
       },
       {
         "title": "Horizontal Example with Dragger",
-        "path": "lib/pages/docs/components/resizable/resizable_example_3.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_3.md"
       },
       {
         "title": "Controller Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_4.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_4.md"
       },
       {
         "title": "Collapsible Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_5.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_5.md"
       },
       {
         "title": "Nested Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_6.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_6.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_6.md"
       },
       {
         "title": "Dynamic Children Example",
-        "path": "lib/pages/docs/components/resizable/resizable_example_7.dart",
+        "path": "docs/lib/pages/docs/components/resizable/resizable_example_7.dart",
         "guide_markdown_path": ".guides/docs/examples/example-resizable-resizable_example_7.md"
       }
     ],
-    "api_docs": []
+    "api_docs": [
+      ".guides/docs/classes/class-resizablepane.md",
+      ".guides/docs/classes/class-resizablepanel.md"
+    ]
   },
   {
     "component_slug": "scaffold",
@@ -1218,7 +1226,7 @@
     "example_entries": [
       {
         "title": "Scaffold Example",
-        "path": "lib/pages/docs/components/scaffold/scaffold_example_1.dart",
+        "path": "docs/lib/pages/docs/components/scaffold/scaffold_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-scaffold-scaffold_example_1.md"
       }
     ],
@@ -1232,22 +1240,22 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/select/select_example_1.dart",
+        "path": "docs/lib/pages/docs/components/select/select_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-select-select_example_1.md"
       },
       {
         "title": "Example with search",
-        "path": "lib/pages/docs/components/select/select_example_2.dart",
+        "path": "docs/lib/pages/docs/components/select/select_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-select-select_example_2.md"
       },
       {
         "title": "Asynchronous infinite example",
-        "path": "lib/pages/docs/components/select/select_example_3.dart",
+        "path": "docs/lib/pages/docs/components/select/select_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-select-select_example_3.md"
       },
       {
         "title": "Example with no virtualization",
-        "path": "lib/pages/docs/components/select/select_example_4.dart",
+        "path": "docs/lib/pages/docs/components/select/select_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-select-select_example_4.md"
       }
     ],
@@ -1261,7 +1269,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/sheet/sheet_example_1.dart",
+        "path": "docs/lib/pages/docs/components/sheet/sheet_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sheet-sheet_example_1.md"
       }
     ],
@@ -1273,7 +1281,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/skeleton/skeleton_example_1.dart",
+        "path": "docs/lib/pages/docs/components/skeleton/skeleton_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-skeleton-skeleton_example_1.md"
       }
     ],
@@ -1285,17 +1293,17 @@
     "example_entries": [
       {
         "title": "Slider Example",
-        "path": "lib/pages/docs/components/slider/slider_example_1.dart",
+        "path": "docs/lib/pages/docs/components/slider/slider_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-slider-slider_example_1.md"
       },
       {
         "title": "Slider with Range Example",
-        "path": "lib/pages/docs/components/slider/slider_example_2.dart",
+        "path": "docs/lib/pages/docs/components/slider/slider_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-slider-slider_example_2.md"
       },
       {
         "title": "Slider with Divisions Example",
-        "path": "lib/pages/docs/components/slider/slider_example_3.dart",
+        "path": "docs/lib/pages/docs/components/slider/slider_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-slider-slider_example_3.md"
       }
     ],
@@ -1309,32 +1317,32 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_1.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_1.md"
       },
       {
         "title": "Locked Axis Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_2.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_2.md"
       },
       {
         "title": "Horizontal Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_3.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_3.md"
       },
       {
         "title": "ListView Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_4.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_4.md"
       },
       {
         "title": "Drag Handle Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_5.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_5.md"
       },
       {
         "title": "Remove Item Example",
-        "path": "lib/pages/docs/components/sortable/sortable_example_6.dart",
+        "path": "docs/lib/pages/docs/components/sortable/sortable_example_6.dart",
         "guide_markdown_path": ".guides/docs/examples/example-sortable-sortable_example_6.md"
       }
     ],
@@ -1348,7 +1356,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/star_rating/star_rating_example_1.dart",
+        "path": "docs/lib/pages/docs/components/star_rating/star_rating_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-star_rating-star_rating_example_1.md"
       }
     ],
@@ -1362,32 +1370,32 @@
     "example_entries": [
       {
         "title": "Vertical Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_1.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_1.md"
       },
       {
         "title": "Horizontal Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_2.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_2.md"
       },
       {
         "title": "Failed Step Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_3.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_3.md"
       },
       {
         "title": "Clickable Step Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_4.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_4.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_4.md"
       },
       {
         "title": "Custom Icon Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_5.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_5.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_5.md"
       },
       {
         "title": "Variants Example",
-        "path": "lib/pages/docs/components/stepper/stepper_example_6.dart",
+        "path": "docs/lib/pages/docs/components/stepper/stepper_example_6.dart",
         "guide_markdown_path": ".guides/docs/examples/example-stepper-stepper_example_6.md"
       }
     ],
@@ -1401,7 +1409,7 @@
     "example_entries": [
       {
         "title": "Steps Example",
-        "path": "lib/pages/docs/components/steps/steps_example_1.dart",
+        "path": "docs/lib/pages/docs/components/steps/steps_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-steps-steps_example_1.md"
       }
     ],
@@ -1415,7 +1423,7 @@
     "example_entries": [
       {
         "title": "Example 1",
-        "path": "lib/pages/docs/components/swiper/swiper_example_1.dart",
+        "path": "docs/lib/pages/docs/components/swiper/swiper_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-swiper-swiper_example_1.md"
       }
     ],
@@ -1429,7 +1437,7 @@
     "example_entries": [
       {
         "title": "Switch Example",
-        "path": "lib/pages/docs/components/switch/switch_example_1.dart",
+        "path": "docs/lib/pages/docs/components/switch/switch_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-switch-switch_example_1.md"
       }
     ],
@@ -1443,12 +1451,12 @@
     "example_entries": [
       {
         "title": "Switcher Example 1",
-        "path": "lib/pages/docs/components/switcher/switcher_example_1.dart",
+        "path": "docs/lib/pages/docs/components/switcher/switcher_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-switcher-switcher_example_1.md"
       },
       {
         "title": "Switcher Example 2",
-        "path": "lib/pages/docs/components/switcher/switcher_example_2.dart",
+        "path": "docs/lib/pages/docs/components/switcher/switcher_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-switcher-switcher_example_2.md"
       }
     ],
@@ -1462,7 +1470,7 @@
     "example_entries": [
       {
         "title": "Tab List Example",
-        "path": "lib/pages/docs/components/tab_list/tab_list_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tab_list/tab_list_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tab_list-tab_list_example_1.md"
       }
     ],
@@ -1476,7 +1484,7 @@
     "example_entries": [
       {
         "title": "Tab Pane Example",
-        "path": "lib/pages/docs/components/tab_pane/tab_pane_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tab_pane/tab_pane_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tab_pane-tab_pane_example_1.md"
       }
     ],
@@ -1490,17 +1498,17 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/table/table_example_1.dart",
+        "path": "docs/lib/pages/docs/components/table/table_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-table-table_example_1.md"
       },
       {
         "title": "Resizable Example",
-        "path": "lib/pages/docs/components/table/table_example_2.dart",
+        "path": "docs/lib/pages/docs/components/table/table_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-table-table_example_2.md"
       },
       {
         "title": "Scrollable Example",
-        "path": "lib/pages/docs/components/table/table_example_3.dart",
+        "path": "docs/lib/pages/docs/components/table/table_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-table-table_example_3.md"
       }
     ],
@@ -1514,7 +1522,7 @@
     "example_entries": [
       {
         "title": "Tabs Example",
-        "path": "lib/pages/docs/components/tabs/tabs_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tabs/tabs_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tabs-tabs_example_1.md"
       }
     ],
@@ -1528,17 +1536,17 @@
     "example_entries": [
       {
         "title": "Resizable Height Example",
-        "path": "lib/pages/docs/components/text_area/text_area_example_1.dart",
+        "path": "docs/lib/pages/docs/components/text_area/text_area_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-text_area-text_area_example_1.md"
       },
       {
         "title": "Resizable Width Example",
-        "path": "lib/pages/docs/components/text_area/text_area_example_2.dart",
+        "path": "docs/lib/pages/docs/components/text_area/text_area_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-text_area-text_area_example_2.md"
       },
       {
         "title": "Resizable Width and Height Example",
-        "path": "lib/pages/docs/components/text_area/text_area_example_3.dart",
+        "path": "docs/lib/pages/docs/components/text_area/text_area_example_3.dart",
         "guide_markdown_path": ".guides/docs/examples/example-text_area-text_area_example_3.md"
       }
     ],
@@ -1552,7 +1560,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/time_picker/time_picker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/time_picker/time_picker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-time_picker-time_picker_example_1.md"
       }
     ],
@@ -1566,7 +1574,7 @@
     "example_entries": [
       {
         "title": "Timeline Example",
-        "path": "lib/pages/docs/components/timeline/timeline_example_1.dart",
+        "path": "docs/lib/pages/docs/components/timeline/timeline_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-timeline-timeline_example_1.md"
       }
     ],
@@ -1580,7 +1588,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/toast/toast_example_1.dart",
+        "path": "docs/lib/pages/docs/components/toast/toast_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-toast-toast_example_1.md"
       }
     ],
@@ -1592,12 +1600,12 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/toggle/toggle_example_1.dart",
+        "path": "docs/lib/pages/docs/components/toggle/toggle_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-toggle-toggle_example_1.md"
       },
       {
         "title": "Group Example",
-        "path": "lib/pages/docs/components/toggle/toggle_example_2.dart",
+        "path": "docs/lib/pages/docs/components/toggle/toggle_example_2.dart",
         "guide_markdown_path": ".guides/docs/examples/example-toggle-toggle_example_2.md"
       }
     ],
@@ -1611,7 +1619,7 @@
     "example_entries": [
       {
         "title": "Tooltip Example",
-        "path": "lib/pages/docs/components/tooltip/tooltip_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tooltip/tooltip_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tooltip-tooltip_example_1.md"
       }
     ],
@@ -1625,7 +1633,7 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/tracker/tracker_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tracker/tracker_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tracker-tracker_example_1.md"
       }
     ],
@@ -1639,11 +1647,15 @@
     "example_entries": [
       {
         "title": "Example",
-        "path": "lib/pages/docs/components/tree/tree_example_1.dart",
+        "path": "docs/lib/pages/docs/components/tree/tree_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-tree-tree_example_1.md"
       }
     ],
-    "api_docs": []
+    "api_docs": [
+      ".guides/docs/classes/class-treeitem.md",
+      ".guides/docs/classes/class-treenode.md",
+      ".guides/docs/classes/class-treeview.md"
+    ]
   },
   {
     "component_slug": "window",
@@ -1651,7 +1663,7 @@
     "example_entries": [
       {
         "title": "Window Example",
-        "path": "lib/pages/docs/components/window/window_example_1.dart",
+        "path": "docs/lib/pages/docs/components/window/window_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-window-window_example_1.md"
       }
     ],
@@ -1665,7 +1677,7 @@
     "example_entries": [
       {
         "title": "Wrapper Example",
-        "path": "lib/pages/docs/components/wrapper/wrapper_example_1.dart",
+        "path": "docs/lib/pages/docs/components/wrapper/wrapper_example_1.dart",
         "guide_markdown_path": ".guides/docs/examples/example-wrapper-wrapper_example_1.md"
       }
     ],

@@ -22,9 +22,6 @@ def normalize_candidate(path: Path) -> Path | None:
     path = path.expanduser().resolve()
     if is_docs_root(path):
         return path
-    for parent in [path, *path.parents]:
-        if is_docs_root(parent):
-            return parent
     return None
 
 
