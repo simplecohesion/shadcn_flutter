@@ -27,3 +27,9 @@ If two sources disagree:
 2. Open linked example Dart paths.
 3. Open corresponding `.guides` class/example docs.
 4. Consult `docs/public/llms-full.txt` for related APIs.
+
+## `llms-full.txt` Usage Guidance
+
+Use `docs/public/llms-full.txt` as targeted fallback context.
+Search for concrete symbols/components first, then read only relevant sections.
+Avoid loading the full file unless absolutely necessary.

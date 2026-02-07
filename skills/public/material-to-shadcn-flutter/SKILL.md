@@ -26,7 +26,8 @@ Apply these defaults unless the user explicitly overrides them:
 
 ## Command Guidance
 
-Prefer `rg` for search and file discovery.
+Prefer your environment's native code-search tools first (for example Grep/Glob in tool-native environments).
+If shell search is needed, prefer `rg`.
 If `rg` is unavailable, use `grep -R` as fallback.
 
 ## Workflow
@@ -74,3 +75,4 @@ Use these bundled resources directly:
 - `skills/shared/shadcn-flutter-knowledge/references/component-index.json` for fast component/example lookup
 - `skills/shared/shadcn-flutter-knowledge/scripts/build_component_index.py` to regenerate shared component index
 - `scripts/audit_material_usage.py` for strict migration audits
+- `agents/openai.yaml` default prompt for OpenAI runtime baseline behavior

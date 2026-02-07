@@ -28,6 +28,11 @@ If sources disagree:
 3. Open corresponding `.guides` class/example docs.
 4. Consult `llms-full.txt` for additional related APIs.
 
+## `llms-full.txt` Usage Guidance
+
+Treat `docs/public/llms-full.txt` as targeted fallback context, not a first-pass full-file load.
+Use focused searches on likely symbols/components, then open only relevant sections.
+
 ## Shared Canonical Source
 
 The canonical source-priority policy and component index live in:

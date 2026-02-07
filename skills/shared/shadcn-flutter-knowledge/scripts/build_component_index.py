@@ -20,6 +20,11 @@ import re
 from pathlib import Path
 from typing import Iterable
 
+COMPONENT_DOC_ALIASES: dict[str, list[str]] = {
+    # docs wrapper is `app`, API class is `ShadcnApp`
+    "app": ["shadcnapp"],
+}
+
 
 def slugify(value: str) -> str:
     value = value.strip().lower()
@@ -111,6 +116,11 @@ def api_docs_for_component(repo_root: Path, component_slug: str, display_name: s
 
     for slug in candidate_class_doc_slugs(component_slug, display_name):
         candidate = classes_root / f"class-{slug}.md"
+        if candidate.exists():
+            results.append(candidate.relative_to(repo_root).as_posix())
+
+    for alias in COMPONENT_DOC_ALIASES.get(component_slug, []):
+        candidate = classes_root / f"class-{alias}.md"
         if candidate.exists():
             results.append(candidate.relative_to(repo_root).as_posix())
 

@@ -58,8 +58,8 @@
       },
       {
         "title": "Example with Initial Value",
-        "path": "lib/pages/docs/components/animated_value_builder/animated_value_builder_example_1.dart",
-        "guide_markdown_path": ".guides/docs/examples/example-animated_value_builder-animated_value_builder_example_1.md"
+        "path": "lib/pages/docs/components/animated_value_builder/animated_value_builder_example_2.dart",
+        "guide_markdown_path": ".guides/docs/examples/example-animated_value_builder-animated_value_builder_example_2.md"
       }
     ],
     "api_docs": [
@@ -81,7 +81,9 @@
         "guide_markdown_path": ".guides/docs/examples/example-app-app_example_2.md"
       }
     ],
-    "api_docs": []
+    "api_docs": [
+      ".guides/docs/classes/class-shadcnapp.md"
+    ]
   },
   {
     "component_slug": "app_bar",

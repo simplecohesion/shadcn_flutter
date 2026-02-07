@@ -22,6 +22,9 @@ from pathlib import Path
 
 MATERIAL_IMPORT_RE = re.compile(r"^\s*import\s+['\"]package:flutter/material\.dart['\"]\s*;")
 CUPERTINO_IMPORT_RE = re.compile(r"^\s*import\s+['\"]package:flutter/cupertino\.dart['\"]\s*;")
+SHADCN_IMPORT_ALIAS_RE = re.compile(
+    r"^\s*import\s+['\"]package:shadcn_flutter/shadcn_flutter\.dart['\"]\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\s*;"
+)
 
 MATERIAL_SYMBOLS = [
     "MaterialApp",
@@ -32,9 +35,14 @@ MATERIAL_SYMBOLS = [
     "FloatingActionButton",
     "TextButton",
     "ElevatedButton",
+    "FilledButton",
     "OutlinedButton",
+    "SegmentedButton",
     "IconButton",
     "Drawer",
+    "NavigationDrawer",
+    "BottomAppBar",
+    "BottomSheet",
     "BottomNavigationBar",
     "NavigationRail",
     "TabBar",
@@ -48,13 +56,19 @@ MATERIAL_SYMBOLS = [
     "DropdownButton",
     "DropdownMenuItem",
     "Checkbox",
+    "Badge",
     "Radio",
     "Switch",
     "Slider",
+    "SearchBar",
+    "SearchAnchor",
     "CircularProgressIndicator",
     "LinearProgressIndicator",
     "Card",
     "Chip",
+    "ChoiceChip",
+    "FilterChip",
+    "ActionChip",
     "InputChip",
     "TextField",
     "TextFormField",
@@ -65,6 +79,8 @@ MATERIAL_SYMBOLS = [
     "PaginatedDataTable",
     "Stepper",
     "Tooltip",
+    "Divider",
+    "MaterialBanner",
     "ThemeData",
     "ColorScheme",
     "InkWell",
@@ -94,8 +110,19 @@ CUPERTINO_SYMBOLS = [
 ]
 
 
-def has_symbol(line: str, symbol: str) -> bool:
-    return re.search(rf"\b{re.escape(symbol)}\b", line) is not None
+def has_symbol(line: str, symbol: str, shadcn_aliases: set[str] | None = None) -> bool:
+    if shadcn_aliases is None:
+        shadcn_aliases = set()
+    pattern = re.compile(rf"\b{re.escape(symbol)}\b")
+    for match in pattern.finditer(line):
+        # Skip symbols explicitly qualified with a shadcn import alias, e.g. shadcnui.TextField
+        prefix = line[: match.start()].rstrip()
+        if prefix.endswith("."):
+            qualifier = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\.\s*$", prefix)
+            if qualifier and qualifier.group(1) in shadcn_aliases:
+                continue
+        return True
+    return False
 
 
 def audit_file(target_root: Path, file_path: Path) -> list[dict]:
@@ -105,6 +132,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
     lines = file_path.read_text(encoding="utf-8").splitlines()
     has_material_import = False
     has_cupertino_import = False
+    shadcn_aliases: set[str] = set()
 
     for idx, line in enumerate(lines, start=1):
         if MATERIAL_IMPORT_RE.search(line):
@@ -117,6 +145,9 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
                 {"file": rel, "line": idx, "kind": "import", "symbol": "cupertino.dart"}
             )
             has_cupertino_import = True
+        shadcn_alias = SHADCN_IMPORT_ALIAS_RE.search(line)
+        if shadcn_alias:
+            shadcn_aliases.add(shadcn_alias.group(1))
 
     # Only scan ambiguous symbol names when import confirms framework usage.
     if not has_material_import and not has_cupertino_import:
@@ -129,7 +160,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
 
         if has_material_import:
             for symbol in MATERIAL_SYMBOLS:
-                if has_symbol(line, symbol):
+                if has_symbol(line, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,
@@ -141,7 +172,7 @@ def audit_file(target_root: Path, file_path: Path) -> list[dict]:
 
         if has_cupertino_import:
             for symbol in CUPERTINO_SYMBOLS:
-                if has_symbol(line, symbol):
+                if has_symbol(line, symbol, shadcn_aliases):
                     findings.append(
                         {
                             "file": rel,
