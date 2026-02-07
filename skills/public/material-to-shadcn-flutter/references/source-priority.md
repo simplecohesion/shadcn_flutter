@@ -23,7 +23,13 @@ If sources disagree:
 
 ## Practical Lookup Pattern
 
-1. Find likely target component in `references/component-index.json`.
+1. Find likely target component in `skills/shared/shadcn-flutter-knowledge/references/component-index.json`.
 2. Open cited example Dart paths first.
 3. Open corresponding `.guides` class/example docs.
 4. Consult `llms-full.txt` for additional related APIs.
+
+## Shared Canonical Source
+
+The canonical source-priority policy and component index live in:
+- `skills/shared/shadcn-flutter-knowledge/references/source-priority.md`
+- `skills/shared/shadcn-flutter-knowledge/references/component-index.json`

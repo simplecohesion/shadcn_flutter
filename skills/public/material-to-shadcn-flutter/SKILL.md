@@ -1,6 +1,6 @@
 ---
 name: material-to-shadcn-flutter
-description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_flutter with strict replacement in app runtime code. Use when requests include converting screens, widgets, themes, or app shells from Material/Cupertino to shadcn_flutter, auditing migration progress, or completing a full UI refactor to shadcn_flutter-only components.
+description: Migrate existing Flutter apps from Material/Cupertino UI to shadcn_flutter with strict replacement in app runtime code. Use only when requests include converting screens, widgets, themes, or app shells from Material/Cupertino to shadcn_flutter, auditing migration progress, or completing a full UI refactor to shadcn_flutter-only components. Do not use for shadcn-native component choice or design-system tuning requests.
 ---
 
 # Material to shadcn_flutter
@@ -13,6 +13,8 @@ Use local repository documentation as source of truth, in this priority order:
 1. `docs/lib` example Dart sources
 2. `.guides` API/example markdown
 3. `docs/public/llms-full.txt` for broad lookup/backfill
+
+For shadcn-native implementation requests that are not migration tasks, use `shadcn-flutter-ui-expert`.
 
 ## Defaults
 
@@ -37,7 +39,7 @@ Follow this loop until done:
 5. Re-audit and repeat
 
 Use `scripts/audit_material_usage.py` for deterministic auditing.
-Use `scripts/build_component_index.py` and `references/component-index.json` to resolve component examples quickly.
+Use shared canonical index resources to resolve component examples quickly.
 
 Detailed procedure is in `references/migration-workflow.md`.
 
@@ -68,7 +70,7 @@ Declare migration complete only when all are true:
 Use these bundled resources directly:
 - `references/migration-workflow.md` for phase-by-phase execution
 - `references/material-to-shadcn-map.md` for widget replacement decisions
-- `references/source-priority.md` for source precedence and conflict handling
-- `references/component-index.json` for fast component/example lookup
+- `references/source-priority.md` for source precedence and shared canonical resource pointers
+- `skills/shared/shadcn-flutter-knowledge/references/component-index.json` for fast component/example lookup
+- `skills/shared/shadcn-flutter-knowledge/scripts/build_component_index.py` to regenerate shared component index
 - `scripts/audit_material_usage.py` for strict migration audits
-- `scripts/build_component_index.py` to regenerate component index when docs update
