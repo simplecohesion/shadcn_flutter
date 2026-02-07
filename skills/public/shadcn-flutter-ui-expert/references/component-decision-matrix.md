@@ -6,11 +6,13 @@ Use this matrix to choose components quickly and consistently.
 
 | Area | Use when | Avoid when | Common composition |
 | --- | --- | --- | --- |
-| `Input`, `TextArea` | free-form text entry | selecting from fixed options | `Form` + label text + validation message |
+| `TextField`, `TextArea` | free-form text entry | selecting from fixed options | `Form` + label text + validation message |
 | `Select`, `Multiselect` | bounded option sets | high-frequency free typing | `Form` + `Select` + helper text |
 | `Checkbox`, `Switch`, `RadioGroup` | boolean/single-choice controls | long custom prose input | inline row with label + hint |
 | `Slider`, `NumberInput` | numeric ranges/step control | exact long-decimal entry | `Form` + value display + helper text |
 | `DatePicker`, `TimePicker` | temporal selection | plain static dates | picker + summary label |
+
+Note: component index may use the slug/display term `input` in some entries, but the primary shadcn widget class is `TextField`.
 
 ## Navigation
 

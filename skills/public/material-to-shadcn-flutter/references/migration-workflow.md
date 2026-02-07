@@ -74,3 +74,5 @@ Do not mark complete until all are true:
 3. `flutter analyze` passes
 4. Targeted tests pass or are explicitly waived by user
 5. Final audit report is clean or exactly matches approved exemptions
+
+After all done gates pass, hand off ongoing shadcn-native feature and UI work to `shadcn-flutter-ui-expert`.

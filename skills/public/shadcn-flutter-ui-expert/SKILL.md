@@ -42,7 +42,8 @@ Use shared canonical resources:
 
 ## Command Guidance
 
-Prefer `rg` for file/text discovery.
+Prefer your environment's native code-search tools first (for example Grep/Glob in tool-native environments).
+If shell search is needed, prefer `rg`.
 If `rg` is unavailable, use `grep -R`.
 
 ## Completion Gates
