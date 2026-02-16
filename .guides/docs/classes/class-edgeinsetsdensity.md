@@ -1,6 +1,6 @@
 ---
 title: "Class: EdgeInsetsDensity"
-description: "Fixed direction density edge insets using left/right."
+description: "Fixed direction density edge insets using left/right.   Use this when direction is fixed (not RTL-aware). Values are multipliers  that will be multiplied by the base padding from [Density].   Example:  ```dart  // Creates fixed padding that adapts to density  const EdgeInsetsDensity.symmetric(    horizontal: padLg,  // 1.0 * basePadding on left and right    vertical: padSm,    // 0.5 * basePadding on top and bottom  )  ```"
 ---
 
 ```dart

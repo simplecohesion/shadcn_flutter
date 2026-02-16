@@ -1,6 +1,6 @@
 ---
 title: "Class: InputFeatureState"
-description: "Abstract base state class for input features."
+description: "Abstract base state class for input features.   Manages the lifecycle and state of features that extend text field  functionality, such as clear buttons, counters, or custom decorations."
 ---
 
 ```dart

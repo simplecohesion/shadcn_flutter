@@ -1,6 +1,6 @@
 ---
 title: "Class: FadedScrollableViewport"
-description: "Applies a fade mask at the scroll edges of [child]."
+description: "Applies a fade mask at the scroll edges of [child].   Useful for indicating overflow in scrollables without showing scrollbars."
 ---
 
 ```dart
