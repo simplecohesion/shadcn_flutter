@@ -1,25 +1,11 @@
 ---
-title: "Class: NavigationChildControlData"
-description: "Data class tracking navigation child position and selection state."
+title: "Class: NavigationChildControlData [REMOVED in v0.0.50]"
+description: "REMOVED — NavigationChildControlData was removed in v0.0.50. Selection is now key-based via NavigationControlData.selectedKey."
 ---
 
-```dart
-/// Data class tracking navigation child position and selection state.
-///
-/// Associates a navigation item with its logical index (for selection)
-/// and actual index (for layout position).
-class NavigationChildControlData {
-  /// Logical index for selection (null if not selectable).
-  final int? index;
-  /// Actual position index in the navigation layout.
-  final int actualIndex;
-  /// Creates navigation child control data.
-  ///
-  /// Parameters:
-  /// - [index] (int?): Logical selection index
-  /// - [actualIndex] (int, required): Layout position index
-  NavigationChildControlData({this.index, required this.actualIndex});
-  bool operator ==(Object other);
-  int get hashCode;
-}
-```
+> **REMOVED in v0.0.50**: The `NavigationChildControlData` class has been removed.
+> Index-based selection tracking (`index`, `actualIndex`) is replaced by key-based selection
+> managed through `NavigationControlData.selectedKey` (Key?).
+>
+> **Migration**: Remove any usage of `NavigationChildControlData`. Selection identity
+> is now determined by each widget's `key` property matched against the container's `selectedKey`.

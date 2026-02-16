@@ -1,3 +1,10 @@
+<!-- STALE NAVIGATION API WARNING (v0.0.50+):
+Navigation widget sections in this file still reference the OLD index-based selection API.
+The actual API now uses key-based selection (selectedKey/onSelected with Key? type).
+Removed classes: NavigationBarItem, NavigationContainerMixin, NavigationChildControlData, NavigationGroupControlData.
+NavigationLabel replaced by NavigationGroup. NavigationWidget is now builder-only.
+For current API, consult .guides/docs/classes/class-navigation*.md and docs/lib example .dart files first.
+-->
 <div align="center">
 # 🎨 shadcn_flutter
 **A cohesive shadcn/ui ecosystem for Flutter—components, theming, and

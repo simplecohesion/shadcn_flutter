@@ -8,7 +8,7 @@ class NavigationRailExample1 extends StatefulWidget {
 }
 
 class _NavigationRailExample1State extends State<NavigationRailExample1> {
-  int selected = 0;
+  Key? selectedKey = const ValueKey('home');
 
   NavigationRailAlignment alignment = NavigationRailAlignment.start;
   NavigationLabelType labelType = NavigationLabelType.none;
@@ -16,8 +16,9 @@ class _NavigationRailExample1State extends State<NavigationRailExample1> {
   bool customButtonStyle = false;
   bool expanded = true;
 
-  NavigationItem buildButton(String label, IconData icon) {
+  NavigationItem buildButton(String key, String label, IconData icon) {
     return NavigationItem(
+      key: ValueKey(key),
       style: customButtonStyle
           ? const ButtonStyle.muted(density: ButtonDensity.icon)
           : null,
@@ -38,33 +39,36 @@ class _NavigationRailExample1State extends State<NavigationRailExample1> {
           NavigationRail(
             alignment: alignment,
             labelType: labelType,
-            index: selected,
+            selectedKey: selectedKey,
             labelPosition: labelPosition,
             expanded: expanded,
-            onSelected: (index) {
+            onSelected: (key) {
               setState(() {
-                selected = index;
+                selectedKey = key;
               });
             },
             children: [
-              buildButton('Home', BootstrapIcons.house),
-              buildButton('Explore', BootstrapIcons.compass),
-              buildButton('Library', BootstrapIcons.musicNoteList),
+              buildButton('home', 'Home', BootstrapIcons.house),
+              buildButton('explore', 'Explore', BootstrapIcons.compass),
+              buildButton('library', 'Library', BootstrapIcons.musicNoteList),
               const NavigationDivider(),
-              const NavigationLabel(child: Text('Settings')),
-              buildButton('Profile', BootstrapIcons.person),
-              buildButton('App', BootstrapIcons.appIndicator),
+              NavigationGroup(
+                label: const Text('Settings'),
+                children: [
+                  buildButton('profile', 'Profile', BootstrapIcons.person),
+                  buildButton('app', 'App', BootstrapIcons.appIndicator),
+                ],
+              ),
               const NavigationDivider(),
               const NavigationGap(12),
-              const NavigationWidget(
-                child: FlutterLogo(),
+              NavigationWidget(
+                builder: (context, selected) => const FlutterLogo(),
               ),
             ],
           ),
           const VerticalDivider(),
           Expanded(
             child: Container(
-              color: Colors.primaries[Colors.primaries.length - selected - 1],
               padding: const EdgeInsets.all(24),
               child: Card(
                 child: Wrap(

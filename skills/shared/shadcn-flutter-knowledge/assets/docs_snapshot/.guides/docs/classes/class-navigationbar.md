@@ -15,111 +15,92 @@ description: "A flexible navigation container widget for organizing navigation i
 /// - Flexible layout orientation (horizontal/vertical)
 /// - Multiple alignment strategies for item positioning
 /// - Configurable label presentation and positioning
-/// - Selection state management with callbacks
+/// - Key-based selection state management with callbacks
 /// - Surface effects for glassmorphism styling
 /// - Responsive behavior with expansion options
 /// - Theme integration for consistent styling
 /// - Support for gaps, dividers, and custom widgets
 ///
-/// Navigation layout modes:
-/// - Bar mode: Horizontal layout for top/bottom navigation
-/// - Rail mode: Vertical compact layout for side navigation
-/// - Sidebar mode: Expanded vertical layout with more content space
-///
-/// Item organization features:
-/// - Automatic selection state management
-/// - Customizable spacing between items
-/// - Support for navigation gaps and dividers
-/// - Flexible item alignment options
-/// - Label display controls (always, never, selected)
-///
-/// The widget supports various navigation patterns:
-/// - Tab-style navigation with selection highlighting
-/// - Menu-style navigation with hover states
-/// - Hierarchical navigation with grouping
-/// - Responsive navigation that adapts to screen size
+/// Selection model (v0.0.50+):
+/// Selection is key-based using [selectedKey] (Key?) instead of index-based.
+/// Each selectable child must have a unique key (e.g. ValueKey('home')).
+/// The [onSelected] callback returns the selected key.
 ///
 /// Example:
 /// ```dart
 /// NavigationBar(
-///   index: selectedIndex,
-///   onSelected: (index) => setState(() => selectedIndex = index),
+///   selectedKey: selectedKey,
+///   onSelected: (key) => setState(() => selectedKey = key),
 ///   children: [
 ///     NavigationItem(
-///       icon: Icon(Icons.home),
+///       key: ValueKey('home'),
 ///       label: Text('Home'),
-///       onPressed: () => _navigateToHome(),
+///       child: Icon(Icons.home),
 ///     ),
 ///     NavigationItem(
-///       icon: Icon(Icons.search),
+///       key: ValueKey('search'),
 ///       label: Text('Search'),
-///       onPressed: () => _navigateToSearch(),
+///       child: Icon(Icons.search),
 ///     ),
 ///     NavigationDivider(),
 ///     NavigationItem(
-///       icon: Icon(Icons.settings),
+///       key: ValueKey('settings'),
 ///       label: Text('Settings'),
-///       onPressed: () => _navigateToSettings(),
+///       child: Icon(Icons.settings),
 ///     ),
 ///   ],
 /// );
 /// ```
-/// A flexible navigation container widget.
-///
-/// Provides a customizable navigation bar that can be configured for various
-/// layouts including horizontal bars, vertical rails, and expandable sidebars.
-/// Manages navigation item presentation and selection states.
-///
-/// Example:
-/// ```dart
-/// NavigationBar(
-///   index: selectedIndex,
-///   onSelected: (index) => setState(() => selectedIndex = index),
-///   children: [
-///     NavigationButton(child: Text('Home')),
-///     NavigationButton(child: Text('Settings')),
-///   ],
-/// )
-/// ```
 class NavigationBar extends StatefulWidget {
-  /// Background color of the navigation bar.
-  final Color? backgroundColor;
-  /// List of navigation items to display.
-  final List<NavigationBarItem> children;
-  /// Alignment of navigation items.
-  final NavigationBarAlignment? alignment;
-  /// Layout direction (horizontal or vertical).
+  /// The list of navigation items, dividers, or gaps to display.
+  /// Accepts List<Widget> (not List<NavigationBarItem> — that class was removed in v0.0.50).
+  final List<Widget> children;
+  /// The alignment of items within the navigation bar.
+  /// Non-nullable with default: NavigationBarAlignment.start.
+  final NavigationBarAlignment alignment;
+  /// The layout orientation of the navigation bar.
+  /// If null, defaults to Axis.horizontal.
   final Axis? direction;
-  /// Spacing between navigation items.
-  final double? spacing;
-  /// Type of label display.
-  final NavigationLabelType? labelType;
-  /// Position of labels relative to icons.
-  final NavigationLabelPosition? labelPosition;
-  /// Size variant for labels.
-  final NavigationLabelSize? labelSize;
-  /// Internal padding of the navigation bar.
+  /// When labels should be displayed for the items.
+  /// Non-nullable with default: NavigationLabelType.all.
+  final NavigationLabelType labelType;
+  /// The relative position of labels to their corresponding icons.
+  /// Non-nullable with default: NavigationLabelPosition.bottom.
+  final NavigationLabelPosition labelPosition;
+  /// The size variant for label text.
+  /// Non-nullable with default: NavigationLabelSize.small.
+  final NavigationLabelSize labelSize;
+  /// The background color of the navigation bar.
+  final Color? backgroundColor;
+  /// Internal padding for the navigation bar content.
   final EdgeInsetsGeometry? padding;
-  /// Size constraints for the navigation bar.
-  final BoxConstraints? constraints;
-  /// Whether the navigation bar expands to fill available space.
-  final bool? expands;
-  /// Currently selected item index.
-  final int? index;
-  /// Callback when an item is selected.
-  final ValueChanged<int>? onSelected;
-  /// Surface opacity for the navigation bar background.
+  /// Opacity of the background surface (0.0 to 1.0).
   final double? surfaceOpacity;
-  /// Surface blur amount for the navigation bar background.
+  /// Blur intensity for glassmorphic surface effects.
   final double? surfaceBlur;
-  /// Whether the navigation bar is in expanded state (for collapsible bars).
-  final bool? expanded;
-  /// Whether to keep cross-axis size when expanding/collapsing.
+  /// The key of the currently selected navigation item.
+  /// Replaces the removed `index` parameter (v0.0.50+).
+  final Key? selectedKey;
+  /// Callback invoked when a navigation item selection changes.
+  /// Signature: ValueChanged<Key?>? (replaces ValueChanged<int>?).
+  final ValueChanged<Key?>? onSelected;
+  /// Whether the navigation bar should expand to fill available space.
+  /// Non-nullable with default: false.
+  final bool expanded;
+  /// Whether to maintain the cross-axis size based on intrinsic content size.
   final bool? keepCrossAxisSize;
-  /// Whether to keep main-axis size when expanding/collapsing.
+  /// Whether to maintain the main-axis size based on intrinsic content size.
   final bool? keepMainAxisSize;
+  /// Cross-axis size when the bar is in an expanded state.
+  /// Replaces removed `constraints` parameter (v0.0.50+).
+  final double? expandedSize;
+  /// Cross-axis size when the bar is in a collapsed state.
+  /// Replaces removed `constraints` parameter (v0.0.50+).
+  final double? collapsedSize;
+  /// The spacing between navigation items.
+  final double? spacing;
   /// Creates a [NavigationBar].
-  const NavigationBar({super.key, this.backgroundColor, this.alignment, this.direction, this.spacing, this.labelType, this.labelPosition, this.labelSize, this.padding, this.constraints, this.expands, this.index, this.onSelected, this.surfaceOpacity, this.surfaceBlur, this.expanded, this.keepCrossAxisSize, this.keepMainAxisSize, required this.children});
+  const NavigationBar({super.key, required this.children, this.alignment = NavigationBarAlignment.start, this.direction, this.labelType = NavigationLabelType.all, this.labelPosition = NavigationLabelPosition.bottom, this.labelSize = NavigationLabelSize.small, this.backgroundColor, this.padding, this.surfaceOpacity, this.surfaceBlur, this.selectedKey, this.onSelected, this.expanded = false, this.keepCrossAxisSize, this.keepMainAxisSize, this.expandedSize, this.collapsedSize, this.spacing});
   State<NavigationBar> createState();
 }
 ```

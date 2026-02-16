@@ -15,16 +15,16 @@ class NavigationBarExample1 extends StatefulWidget {
 }
 
 class _NavigationBarExample1State extends State<NavigationBarExample1> {
-  int selected = 0;
+  Key? selectedKey = const ValueKey('home');
 
   NavigationBarAlignment alignment = NavigationBarAlignment.spaceAround;
-  bool expands = true;
   NavigationLabelType labelType = NavigationLabelType.none;
   bool customButtonStyle = true;
   bool expanded = true;
 
-  NavigationItem buildButton(String label, IconData icon) {
+  NavigationItem buildButton(String key, String label, IconData icon) {
     return NavigationItem(
+      key: ValueKey(key),
       style: customButtonStyle
           ? const ButtonStyle.muted(density: ButtonDensity.icon)
           : null,
@@ -48,19 +48,18 @@ class _NavigationBarExample1State extends State<NavigationBarExample1> {
             alignment: alignment,
             labelType: labelType,
             expanded: expanded,
-            expands: expands,
-            onSelected: (index) {
+            onSelected: (key) {
               setState(() {
-                selected = index;
+                selectedKey = key;
               });
             },
-            index: selected,
+            selectedKey: selectedKey,
             children: [
-              buildButton('Home', BootstrapIcons.house),
-              buildButton('Explore', BootstrapIcons.compass),
-              buildButton('Library', BootstrapIcons.musicNoteList),
-              buildButton('Profile', BootstrapIcons.person),
-              buildButton('App', BootstrapIcons.appIndicator),
+              buildButton('home', 'Home', BootstrapIcons.house),
+              buildButton('explore', 'Explore', BootstrapIcons.compass),
+              buildButton('library', 'Library', BootstrapIcons.musicNoteList),
+              buildButton('profile', 'Profile', BootstrapIcons.person),
+              buildButton('app', 'App', BootstrapIcons.appIndicator),
             ],
           ),
         ],

@@ -63,6 +63,54 @@ Theme references:
 | `PopupMenuButton` | shadcn `DropdownMenu` or `ContextMenu` |
 | `MaterialPageRoute` | preserve current routing architecture; for declarative routing prefer `go_router` pattern (see `<BUNDLED_DOCS_ROOT>/docs/lib/pages/docs/components/go_router_app_example.dart`) |
 
+### Navigation API Migration (v0.0.50+ Breaking Changes)
+
+shadcn_flutter v0.0.50 changed navigation from index-based to key-based selection. Apply these rules when migrating Material navigation widgets:
+
+**Selection model**: Use `selectedKey` (Key?) + `onSelected` (ValueChanged<Key?>?) instead of integer index/callback.
+
+```dart
+// Material BottomNavigationBar (index-based) → shadcn NavigationBar (key-based)
+// before:
+// BottomNavigationBar(
+//   currentIndex: selectedIndex,
+//   onTap: (index) => setState(() => selectedIndex = index),
+//   items: [ BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'), ... ],
+// )
+
+// after:
+NavigationBar(
+  selectedKey: selectedKey,
+  onSelected: (key) => setState(() => selectedKey = key),
+  children: [
+    NavigationItem(key: ValueKey('home'), label: Text('Home'), child: Icon(Icons.home)),
+    NavigationItem(key: ValueKey('search'), label: Text('Search'), child: Icon(Icons.search)),
+  ],
+)
+```
+
+**Removed classes** (do not reference during migration):
+- `NavigationBarItem` abstract class — use `Widget` for children type annotations
+- `NavigationContainerMixin`, `NavigationChildControlData`, `NavigationGroupControlData`
+- `NavigationLabel` standalone class — use `NavigationGroup` instead for section labels
+
+**Removed parameters**:
+- `NavigationBar.index` → use `selectedKey`
+- `NavigationBar.constraints` → use `expandedSize` / `collapsedSize`
+- `NavigationBar.expands` → removed
+- `NavigationItem.index` → use widget's `key` for selection identity
+
+**Changed parameter types** (non-nullable with explicit defaults in NavigationBar):
+- `alignment`: `NavigationBarAlignment` (default: `start`)
+- `labelType`: `NavigationLabelType` (default: `all`)
+- `labelPosition`: `NavigationLabelPosition` (default: `bottom`)
+- `labelSize`: `NavigationLabelSize` (default: `small`)
+- `expanded`: `bool` (default: `false`)
+
+**NavigationWidget**: Now builder-only — use `NavigationWidget(builder: (context, selected) => ...)` instead of `NavigationWidget(child: ...)`.
+
+**Section labels**: Replace `NavigationLabel(child: Text('Section'))` with `NavigationGroup(label: Text('Section'), children: [...])` to group related items.
+
 ## Feedback and Overlays
 
 | Material/Cupertino | Preferred shadcn_flutter direction |

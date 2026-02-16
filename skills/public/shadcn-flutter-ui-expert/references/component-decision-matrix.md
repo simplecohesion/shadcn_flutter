@@ -23,6 +23,8 @@ Note: component index may use the slug/display term `input` in some entries, but
 | `Tabs`, `TabList`, `TabPane` | peer content groups in one surface | cross-feature app navigation | tab header + pane body |
 | `Breadcrumb` | hierarchical drill-down | shallow one-level routes | header row with title + breadcrumbs |
 
+Navigation selection model (v0.0.50+): All navigation containers use key-based selection (`selectedKey: Key?`, `onSelected: ValueChanged<Key?>?`). Give each `NavigationItem` a unique `ValueKey`. Use `NavigationGroup` for section labels (replaces standalone `NavigationLabel`). Children type is `List<Widget>` (not `List<NavigationBarItem>` — that class was removed).
+
 ## Feedback and Overlays
 
 | Area | Use when | Avoid when | Common composition |

@@ -1,17 +1,11 @@
 ---
-title: "Class: NavigationBarItem"
-description: "Base class for navigation bar items."
+title: "Class: NavigationBarItem [REMOVED in v0.0.50]"
+description: "REMOVED — NavigationBarItem abstract class was removed in v0.0.50. Navigation children are now List<Widget>."
 ---
 
-```dart
-/// Base class for navigation bar items.
-///
-/// Abstract widget class that all navigation items must extend.
-/// Provides common interface for items within [NavigationBar].
-abstract class NavigationBarItem extends Widget {
-  /// Creates a [NavigationBarItem].
-  const NavigationBarItem({super.key});
-  /// Whether this item can be selected.
-  bool get selectable;
-}
-```
+> **REMOVED in v0.0.50**: The `NavigationBarItem` abstract class has been removed.
+> Navigation container `children` parameters now accept `List<Widget>` instead of `List<NavigationBarItem>`.
+>
+> **Migration**: Remove any `NavigationBarItem` type annotations and use `Widget` instead.
+> Classes like `NavigationItem`, `NavigationButton`, `NavigationGap`, `NavigationDivider`,
+> `NavigationGroup`, and `NavigationWidget` are all plain `Widget` subclasses now.

@@ -1,8 +1,8 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 // Demonstrates an "expandable" navigation rail that can collapse/expand labels
-// while keeping the same selection model. The left rail hosts sections and items;
-// the right side is just an empty content area for demo framing.
+// while keeping the same key-based selection model. The left rail hosts sections
+// and items; the right side is just an empty content area for demo framing.
 
 class ExpandableSidebarExample1 extends StatefulWidget {
   const ExpandableSidebarExample1({super.key});
@@ -17,27 +17,19 @@ class _ExpandableSidebarExample1State extends State<ExpandableSidebarExample1> {
   // an icon-only sidebar.
   bool expanded = false;
 
-  // Currently selected navigation index. This feeds NavigationRail.index and is
-  // set via onSelected below.
-  int selected = 0;
+  // Currently selected navigation key. This feeds NavigationRail.selectedKey
+  // and is set via onSelected below.
+  Key? selectedKey = const ValueKey('home');
 
-  NavigationItem buildButton(String text, IconData icon) {
+  NavigationItem buildButton(String key, String text, IconData icon) {
     // Convenience factory for a selectable navigation item with left alignment
     // and a primary icon style when selected.
     return NavigationItem(
+      key: ValueKey(key),
       label: Text(text),
       alignment: Alignment.centerLeft,
       selectedStyle: const ButtonStyle.primaryIcon(),
       child: Icon(icon),
-    );
-  }
-
-  NavigationLabel buildLabel(String label) {
-    // Section header used to group related navigation items.
-    return NavigationLabel(
-      alignment: Alignment.centerLeft,
-      child: Text(label).semiBold().muted(),
-      // padding: EdgeInsets.zero,
     );
   }
 
@@ -59,11 +51,11 @@ class _ExpandableSidebarExample1State extends State<ExpandableSidebarExample1> {
             labelPosition: NavigationLabelPosition.end,
             alignment: NavigationRailAlignment.start,
             expanded: expanded,
-            // Bind the selected index to update highlights and semantics.
-            index: selected,
-            onSelected: (value) {
+            // Bind the selected key to update highlights and semantics.
+            selectedKey: selectedKey,
+            onSelected: (key) {
               setState(() {
-                selected = value;
+                selectedKey = key;
               });
             },
             children: [
@@ -79,23 +71,39 @@ class _ExpandableSidebarExample1State extends State<ExpandableSidebarExample1> {
                 child: const Icon(Icons.menu),
               ),
               const NavigationDivider(),
-              buildLabel('You'),
-              buildButton('Home', Icons.home_filled),
-              buildButton('Trending', Icons.trending_up),
-              buildButton('Subscription', Icons.subscriptions),
+              NavigationGroup(
+                label: Text('You').semiBold().muted(),
+                children: [
+                  buildButton('home', 'Home', Icons.home_filled),
+                  buildButton('trending', 'Trending', Icons.trending_up),
+                  buildButton('subscription', 'Subscription', Icons.subscriptions),
+                ],
+              ),
               const NavigationDivider(),
-              buildLabel('History'),
-              buildButton('History', Icons.history),
-              buildButton('Watch Later', Icons.access_time_rounded),
+              NavigationGroup(
+                label: Text('History').semiBold().muted(),
+                children: [
+                  buildButton('history', 'History', Icons.history),
+                  buildButton('watch_later', 'Watch Later', Icons.access_time_rounded),
+                ],
+              ),
               const NavigationDivider(),
-              buildLabel('Movie'),
-              buildButton('Action', Icons.movie_creation_outlined),
-              buildButton('Horror', Icons.movie_creation_outlined),
-              buildButton('Thriller', Icons.movie_creation_outlined),
+              NavigationGroup(
+                label: Text('Movie').semiBold().muted(),
+                children: [
+                  buildButton('movie_action', 'Action', Icons.movie_creation_outlined),
+                  buildButton('movie_horror', 'Horror', Icons.movie_creation_outlined),
+                  buildButton('movie_thriller', 'Thriller', Icons.movie_creation_outlined),
+                ],
+              ),
               const NavigationDivider(),
-              buildLabel('Short Films'),
-              buildButton('Action', Icons.movie_creation_outlined),
-              buildButton('Horror', Icons.movie_creation_outlined),
+              NavigationGroup(
+                label: Text('Short Films').semiBold().muted(),
+                children: [
+                  buildButton('short_action', 'Action', Icons.movie_creation_outlined),
+                  buildButton('short_horror', 'Horror', Icons.movie_creation_outlined),
+                ],
+              ),
             ],
           ),
           const VerticalDivider(),
