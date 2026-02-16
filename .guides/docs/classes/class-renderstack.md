@@ -10,7 +10,6 @@ class RenderStack extends rendering.RenderStack with PaintOrderMixin {
   RenderStack({super.children, super.alignment, super.textDirection, super.fit, super.clipBehavior});
   rendering.RenderBox? get paintOrderFirstChild;
   void setupParentData(rendering.RenderBox child);
-  Clip? get optionalClipBehavior;
   void performLayout();
   void paintStack(rendering.PaintingContext context, Offset offset);
   bool hitTestChildren(rendering.BoxHitTestResult result, {required Offset position});
